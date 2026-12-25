@@ -47,7 +47,7 @@ const GROUPS: ChecklistGroup[] = [
   },
   {
     id: 'project',
-    title: '一、项目代码改造（每步独立 Git 提交）',
+    title: '一、底层代码改造练习（建议分步存档）',
     tasks: [
       {
         id: 'task-1-1',
@@ -84,15 +84,15 @@ const GROUPS: ChecklistGroup[] = [
     tasks: [
       {
         id: 'basics-oop',
-        label: '补齐 Python / OOP 并完成暑期作业',
+        label: '补齐 Python / OOP 并完成本地自测练习',
         hint: 'CS61A Lab06（Q1–Q3）与 Ants（至 Problem 12）',
         link: '/tasks/oop-homework',
-        linkText: '暑期作业'
+        linkText: 'OOP 练习'
       },
       {
         id: 'basics-shell-git',
-        label: '熟练使用终端 Shell 与 Git 日常提交',
-        hint: '掌握常用命令、lazygit 与规范提交信息',
+        label: '熟练使用终端 Shell 与 Git 日常操作',
+        hint: '掌握常用命令、lazygit 与清晰的存档说明',
         link: '/basics/linux-shell',
         linkText: 'Shell 入门'
       }
@@ -151,7 +151,7 @@ function groupDoneCount(group: ChecklistGroup): number {
   <section class="checklist-card" aria-labelledby="checklist-heading">
     <div class="checklist-header">
       <div class="checklist-heading-group">
-        <h2 id="checklist-heading" class="checklist-title">入组进度追踪</h2>
+        <h2 id="checklist-heading" class="checklist-title">学习进度追踪</h2>
         <p class="checklist-status" role="status" aria-live="polite">{{ statusMessage }}</p>
       </div>
       <div class="checklist-counter" aria-hidden="true">
@@ -167,7 +167,7 @@ function groupDoneCount(group: ChecklistGroup): number {
       :aria-valuenow="progressPercent"
       aria-valuemin="0"
       aria-valuemax="100"
-      aria-label="入组任务完成进度"
+      aria-label="学习任务完成进度"
     >
       <div class="progress-fill" :style="{ width: `${progressPercent}%` }" />
     </div>

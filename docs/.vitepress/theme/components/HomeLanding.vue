@@ -37,7 +37,7 @@ const PATHFINDERS = [
   {
     audience: '已跑通底层代码',
     summary: 'MuJoCo 画面已正常显示，准备理解架构并着手改球队代码。',
-    actionText: '打开架构导读与任务清单',
+    actionText: '打开架构导读与实战任务',
     link: '/tasks/task-list'
   }
 ]
@@ -77,12 +77,12 @@ const STAGES = [
   },
   {
     num: '04',
-    title: '任务与作业',
-    duration: '暑期持续推进',
-    goal: '从 7v7 启动脚本、球场与站位改起，独立完成 OOP 作业并向强化学习方向延伸。',
+    title: '实战与练习',
+    duration: '按个人节奏推进',
+    goal: '从 7v7 启动脚本、球场与站位改起，通过本地自测巩固 OOP 并向强化学习方向延伸。',
     lessons: [
-      { text: '3D 组任务清单', link: '/tasks/task-list' },
-      { text: '暑期作业：OOP', link: '/tasks/oop-homework' }
+      { text: '3D 仿真实战任务', link: '/tasks/task-list' },
+      { text: 'OOP 专项练习：CS61A', link: '/tasks/oop-homework' }
     ]
   }
 ]

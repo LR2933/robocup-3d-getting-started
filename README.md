@@ -23,8 +23,8 @@ docs/
 │   ├── codebase-guide.md        # 底层代码架构与读码指南（含交互式球场坐标图）
 │   └── troubleshooting.md       # 常见问题与排错手册
 ├── tasks/
-│   ├── task-list.md             # 3D 组任务清单（含本地持久化进度追踪）
-│   └── oop-homework.md          # 暑期作业：OOP（CS61A Lab06 & Ants）
+│   ├── task-list.md             # 3D 仿真实战任务（含本地自测与进度追踪）
+│   └── oop-homework.md          # OOP 专项练习：CS61A（Lab06 & Ants 本地自测）
 ├── public/                      # 徽标、favicon 与 robots.txt
 ├── assets/images/               # 教程 WebP 截图资源
 └── .vitepress/                  # VitePress 配置、定制主题与交互 Vue 组件

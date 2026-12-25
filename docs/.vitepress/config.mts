@@ -52,7 +52,7 @@ export default defineConfig({
       { text: '环境搭建', link: '/environment/linux-overview', activeMatch: '/environment/' },
       { text: '必备基础', link: '/basics/linux-shell', activeMatch: '/basics/' },
       { text: '项目实战', link: '/project/quick-start', activeMatch: '/project/' },
-      { text: '任务与作业', link: '/tasks/task-list', activeMatch: '/tasks/' }
+      { text: '实战与练习', link: '/tasks/task-list', activeMatch: '/tasks/' }
     ],
 
     sidebar: [
@@ -86,10 +86,10 @@ export default defineConfig({
         ]
       },
       {
-        text: '任务与作业',
+        text: '实战与练习',
         items: [
-          { text: '3D 组任务清单', link: '/tasks/task-list' },
-          { text: '暑期作业：OOP', link: '/tasks/oop-homework' }
+          { text: '3D 仿真实战任务', link: '/tasks/task-list' },
+          { text: 'OOP 专项练习：CS61A', link: '/tasks/oop-homework' }
         ]
       }
     ],
