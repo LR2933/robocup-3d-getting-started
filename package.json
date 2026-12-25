@@ -1,0 +1,17 @@
+{
+  "name": "robocup-3d-getting-started",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "安徽理工大学 RoboCup 实验室 3D 仿真入门指南",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "markdown-it-task-lists": "^2.1.1",
+    "medium-zoom": "^1.1.2",
+    "vitepress": "^1.6.4"
+  }
+}

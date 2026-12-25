@@ -1,0 +1,52 @@
+/* 正文截图居中、圆角与柔和阴影 */
+.vp-doc img {
+  display: block;
+  margin: 1.25rem auto;
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* 图注居中与柔和排版 */
+.img-caption {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--vp-c-text-2);
+  margin-top: -0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* 键盘按键样式 */
+.vp-doc kbd {
+  display: inline-block;
+  padding: 0.15em 0.45em;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.82em;
+  line-height: 1.2;
+  color: var(--vp-c-text-1);
+  background-color: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  box-shadow: 0 1px 0 var(--vp-c-divider);
+  vertical-align: middle;
+}
+
+/* 确保灯箱遮罩与放大图片位于顶部导航栏之上 */
+.medium-zoom-overlay {
+  z-index: 200;
+}
+
+.medium-zoom-image--opened {
+  z-index: 201;
+}
+
+/* 任务列表复选框对齐 */
+.vp-doc .task-list-item {
+  list-style-type: none;
+}
+
+.vp-doc .task-list-item-checkbox {
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}

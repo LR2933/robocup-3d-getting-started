@@ -1,9 +1,4 @@
-*.aux
-*.log
-*.out
-*.toc
-*.fdb_latexmk
-*.fls
-*.synctex(busy)
-*.xdv
-*.synctex.gz
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+.DS_Store
