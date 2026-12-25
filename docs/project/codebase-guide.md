@@ -79,5 +79,5 @@ grep -rn "关键字" mujococodebase/ run_player.py
 :::
 
 ::: tip 下一步
-看完代码结构后，就可以打开 [3D 组任务清单](../tasks/task-list.md) 开始动手改造了。
+看完代码结构后，就可以打开 [3D 仿真实战任务](../tasks/task-list.md) 开始动手改造了。
 :::

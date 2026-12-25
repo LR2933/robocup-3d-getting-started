@@ -31,7 +31,7 @@ level: 零基础
 1. **函数、作用域与控制流**：读懂 `def`、参数默认值、列表/字典操作。
 2. **高阶函数与递归（选学）**：培养拆解复杂问题的思维。
 3. **面向对象编程（核心重点）**：类与实例、属性与方法、`__init__`、`self`、继承与方法重写。
-4. **配套实践**：完成 [暑期作业：OOP](../tasks/oop-homework.md) 中的 Lab06 与 Ants 项目。
+4. **配套实践**：完成 [OOP 专项练习：CS61A](../tasks/oop-homework.md) 中的 Lab06 与 Ants 项目，并用 `python3 ok --local` 本地自测。
 
 ---
 
@@ -85,6 +85,6 @@ class CustomField(Field):
 3. **YAML 配置文件**：例如关键帧动作文件（`.yaml`），本质上是缩进清晰的键值对列表，Python 读进来后通常变成字典或列表。
 4. **看懂 Traceback 报错**：Python 报错时，**从最底下往上读**——最后一行告诉你错误类型和原因（如 `KeyError`、`AttributeError`、`TypeError`），往上一两行会精准标出是哪个文件的哪一行触发的。
 
-::: info 配套作业
-学完 OOP 基础后，请前往 [暑期作业：OOP](../tasks/oop-homework.md) 查看具体要求（CS61A Lab06 与 Ants 项目）。
+::: info 配套自测练习
+学完 OOP 基础后，请前往 [OOP 专项练习：CS61A](../tasks/oop-homework.md) 查看练习范围与本地自测方式（CS61A Lab06 与 Ants 项目）。
 :::
