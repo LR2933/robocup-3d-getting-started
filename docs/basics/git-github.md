@@ -49,18 +49,7 @@ git config --global init.defaultBranch main
 
 Git 里的数据主要经过四个区域：
 
-```text
-工作区（你改的文件）
-   │  git add
-   ▼
-暂存区（准备存档的改动）
-   │  git commit
-   ▼
-本地仓库（本地历史存档点）
-   │  git push
-   ▼
-GitHub 远程仓库（云端协作与备份）
-```
+<GitWorkflowDiagram />
 
 平时最常用的命令只有这一组：
 

@@ -7,6 +7,9 @@ import Layout from './Layout.vue'
 import HomeLanding from './components/HomeLanding.vue'
 import PitchExplorer from './components/PitchExplorer.vue'
 import OnboardingChecklist from './components/OnboardingChecklist.vue'
+import SimArchDiagram from './components/SimArchDiagram.vue'
+import AgentLoopDiagram from './components/AgentLoopDiagram.vue'
+import GitWorkflowDiagram from './components/GitWorkflowDiagram.vue'
 import './custom.css'
 
 const theme: Theme = {
@@ -16,6 +19,9 @@ const theme: Theme = {
     app.component('HomeLanding', HomeLanding)
     app.component('PitchExplorer', PitchExplorer)
     app.component('OnboardingChecklist', OnboardingChecklist)
+    app.component('SimArchDiagram', SimArchDiagram)
+    app.component('AgentLoopDiagram', AgentLoopDiagram)
+    app.component('GitWorkflowDiagram', GitWorkflowDiagram)
   },
   setup() {
     const route = useRoute()
