@@ -40,7 +40,11 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: '/logo.svg',
+    logo: {
+      light: '/logo.svg',
+      dark: '/logo-white.svg',
+      alt: 'RoboCup 3D 指南'
+    },
     siteTitle: 'RoboCup 3D 指南',
 
     nav: [

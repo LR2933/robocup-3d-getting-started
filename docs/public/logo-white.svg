@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>Astro geometric mark</title>
+  <g fill="#FFFFFF">
+    <path d="M100 24 L174 159 L136 159 L100 89 L64 159 L26 159 Z"/>
+    <path d="M100 120 L114 145 L100 170 L86 145 Z"/>
+  </g>
+</svg>
