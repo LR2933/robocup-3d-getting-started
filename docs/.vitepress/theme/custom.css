@@ -170,6 +170,7 @@
 
 html {
   scroll-padding-top: calc(var(--vp-nav-height) + 20px);
+  background-color: var(--vp-c-bg);
 }
 
 :focus-visible {
@@ -452,23 +453,14 @@ html {
 }
 
 /* ============================================================
- * View Transition 深浅色平滑切换
+ * 深浅色切换时禁用滞后过渡，保证全站同一帧同步完成换肤
  * ============================================================ */
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(root),
-.dark::view-transition-new(root) {
-  z-index: 1;
-}
-
-::view-transition-new(root),
-.dark::view-transition-old(root) {
-  z-index: 9999;
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
 }
 
 /* ============================================================

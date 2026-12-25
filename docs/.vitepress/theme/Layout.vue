@@ -7,39 +7,22 @@ import LessonMeta from './components/LessonMeta.vue'
 const { Layout } = DefaultTheme
 const { isDark } = useData()
 
-const enableTransitions = () =>
-  typeof document !== 'undefined' &&
-  'startViewTransition' in document &&
-  window.matchMedia('(prefers-reduced-motion: no-preference)').matches
-
-provide('toggle-appearance', async ({ clientX: x, clientY: y }: MouseEvent) => {
-  if (!enableTransitions()) {
+provide('toggle-appearance', async () => {
+  if (typeof document === 'undefined') {
     isDark.value = !isDark.value
     return
   }
 
-  const clipPath = [
-    `circle(0px at ${x}px ${y}px)`,
-    `circle(${Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    )}px at ${x}px ${y}px)`
-  ]
-
-  await (document as Document & { startViewTransition: (cb: () => Promise<void>) => { ready: Promise<void> } })
-    .startViewTransition(async () => {
-      isDark.value = !isDark.value
-      await nextTick()
-    }).ready
-
-  document.documentElement.animate(
-    { clipPath: isDark.value ? clipPath.reverse() : clipPath },
-    {
-      duration: 320,
-      easing: 'ease-in-out',
-      pseudoElement: `::view-transition-${isDark.value ? 'old' : 'new'}(root)`
-    }
-  )
+  const root = document.documentElement
+  root.classList.add('theme-switching')
+  isDark.value = !isDark.value
+  await nextTick()
+  void window.getComputedStyle(root).color
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      root.classList.remove('theme-switching')
+    })
+  })
 })
 </script>
 
