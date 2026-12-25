@@ -1,30 +1,405 @@
-/* 正文截图居中、圆角与柔和阴影 */
-.vp-doc img {
-  display: block;
-  margin: 1.25rem auto;
-  max-width: 100%;
-  border-radius: 8px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+/* ============================================================
+ * RoboCup 3D 仿真入门指南 · 专属视觉设计令牌
+ * 主色：绿茵翡翠 (#0D7A53 / #34C78B)
+ * 辅色：警示琥珀 (#C97A16 / #F0A43C) —— 用于守门员标识与重要警示
+ * 底色：矿物石板白 (#F8FAF9) / 深邃夜场绿黑 (#0E1513)
+ * ============================================================ */
+
+:root {
+  /* 字体：不依赖可能被校园网阻塞的外部 CDN */
+  --vp-font-family-base:
+    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Source Han Sans SC',
+    'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --vp-font-family-mono:
+    'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, monospace;
+
+  /* 品牌色：绿茵翡翠 */
+  --vp-c-brand-1: #0d7a53;
+  --vp-c-brand-2: #095e3f;
+  --vp-c-brand-3: #0f8a5e;
+  --vp-c-brand-soft: rgba(13, 122, 83, 0.1);
+
+  /* 表面与文本 */
+  --vp-c-bg: #f8faf9;
+  --vp-c-bg-alt: #f1f5f3;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #eef3f0;
+
+  --vp-c-border: #d5e0db;
+  --vp-c-divider: #dce5e1;
+  --vp-c-gutter: #e2eae6;
+
+  --vp-c-text-1: #12201c;
+  --vp-c-text-2: #465b54;
+  --vp-c-text-3: #647a72;
+
+  /* 辅色与球场语义令牌 */
+  --rc-accent: #c97a16;
+  --rc-accent-soft: rgba(201, 122, 22, 0.12);
+  --rc-pitch-surface: #0f5c41;
+  --rc-pitch-stripe: #13684a;
+  --rc-pitch-line: rgba(235, 248, 242, 0.8);
+  --rc-pitch-border: #0a4430;
+  --rc-surface-card: #ffffff;
+  --rc-card-border: #d8e2dd;
+  --rc-shadow-soft: 0 2px 14px rgba(18, 32, 28, 0.06);
+  --rc-shadow-img: 0 6px 24px rgba(18, 32, 28, 0.1);
+
+  /* 导航与布局 */
+  --vp-nav-height: 64px;
+  --vp-nav-bg-color: rgba(248, 250, 249, 0.88);
+  --vp-sidebar-bg-color: #f3f7f5;
+  --vp-local-nav-bg-color: rgba(248, 250, 249, 0.92);
+
+  /* 自定义容器配色 */
+  --vp-custom-block-tip-border: #0d7a53;
+  --vp-custom-block-tip-text: #095e3f;
+  --vp-custom-block-tip-bg: rgba(13, 122, 83, 0.07);
+  --vp-custom-block-info-border: #3a756c;
+  --vp-custom-block-info-text: #27564f;
+  --vp-custom-block-info-bg: rgba(58, 117, 108, 0.07);
+  --vp-custom-block-warning-border: #c97a16;
+  --vp-custom-block-warning-text: #8c5209;
+  --vp-custom-block-warning-bg: rgba(201, 122, 22, 0.08);
+  --vp-custom-block-danger-border: #c0392b;
+  --vp-custom-block-danger-text: #8e271c;
+  --vp-custom-block-danger-bg: rgba(192, 57, 43, 0.08);
+
+  /* 代码块（浅色模式配合 Shiki light 高亮，保证高对比度） */
+  --vp-code-line-highlight-color: rgba(13, 122, 83, 0.09);
+  --vp-code-block-bg: #f1f5f3;
+  --vp-code-block-color: #182722;
+  --vp-code-tab-bg: #e7eeea;
+  --vp-code-tab-divider: #d2ddd7;
+  --vp-code-tab-text-color: #465b54;
+  --vp-code-tab-hover-text-color: #12201c;
+  --vp-code-tab-active-text-color: #0d7a53;
+  --vp-code-tab-active-bar-color: #0d7a53;
+  --vp-code-copy-code-bg: #e5ede9;
+  --vp-code-copy-code-hover-bg: #d9e4de;
+  --vp-code-copy-code-hover-border-color: #b7c8c0;
+  --vp-code-copy-code-active-text: #0d7a53;
+
+  color-scheme: light;
 }
 
-/* 图注居中与柔和排版 */
+.dark {
+  --vp-c-brand-1: #34c78b;
+  --vp-c-brand-2: #52d9a1;
+  --vp-c-brand-3: #28b079;
+  --vp-c-brand-soft: rgba(52, 199, 139, 0.14);
+
+  --vp-c-bg: #0e1513;
+  --vp-c-bg-alt: #0b110f;
+  --vp-c-bg-elv: #1a2824;
+  --vp-c-bg-soft: #15201d;
+
+  --vp-c-border: #253631;
+  --vp-c-divider: #20302b;
+  --vp-c-gutter: #1b2824;
+
+  --vp-c-text-1: #e7f0ec;
+  --vp-c-text-2: #9eb2aa;
+  --vp-c-text-3: #7d938b;
+
+  --rc-accent: #f0a43c;
+  --rc-accent-soft: rgba(240, 164, 60, 0.15);
+  --rc-pitch-surface: #0e4a35;
+  --rc-pitch-stripe: #12563e;
+  --rc-pitch-line: rgba(220, 244, 234, 0.72);
+  --rc-pitch-border: #1d6d50;
+  --rc-surface-card: #131e1b;
+  --rc-card-border: #243530;
+  --rc-shadow-soft: 0 2px 16px rgba(0, 0, 0, 0.28);
+  --rc-shadow-img: 0 8px 28px rgba(0, 0, 0, 0.42);
+
+  --vp-nav-bg-color: rgba(14, 21, 19, 0.88);
+  --vp-sidebar-bg-color: #101916;
+  --vp-local-nav-bg-color: rgba(14, 21, 19, 0.92);
+
+  --vp-custom-block-tip-border: #34c78b;
+  --vp-custom-block-tip-text: #7be3b7;
+  --vp-custom-block-tip-bg: rgba(52, 199, 139, 0.1);
+  --vp-custom-block-info-border: #5da69b;
+  --vp-custom-block-info-text: #9bd1c8;
+  --vp-custom-block-info-bg: rgba(93, 166, 155, 0.1);
+  --vp-custom-block-warning-border: #f0a43c;
+  --vp-custom-block-warning-text: #f7c77e;
+  --vp-custom-block-warning-bg: rgba(240, 164, 60, 0.11);
+  --vp-custom-block-danger-border: #e26a5c;
+  --vp-custom-block-danger-text: #f3a198;
+  --vp-custom-block-danger-bg: rgba(226, 106, 92, 0.11);
+
+  --vp-code-line-highlight-color: rgba(52, 199, 139, 0.14);
+  --vp-code-block-bg: #0c1311;
+  --vp-code-block-color: #e2ede8;
+  --vp-code-tab-bg: #0a100e;
+  --vp-code-tab-divider: rgba(255, 255, 255, 0.08);
+  --vp-code-tab-text-color: #9eb2aa;
+  --vp-code-tab-hover-text-color: #e7f0ec;
+  --vp-code-tab-active-text-color: #34c78b;
+  --vp-code-tab-active-bar-color: #34c78b;
+  --vp-code-copy-code-bg: #15201d;
+  --vp-code-copy-code-hover-bg: #1d2d28;
+  --vp-code-copy-code-hover-border-color: #324a42;
+  --vp-code-copy-code-active-text: #34c78b;
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+ * 全局排印、焦点与无障碍基线
+ * ============================================================ */
+
+html {
+  scroll-padding-top: calc(var(--vp-nav-height) + 20px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.VPNavBarTitle .logo {
+  height: 28px;
+  width: 28px;
+  margin-right: 10px;
+}
+
+.VPNavBarTitle .title {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* 顶部栏细微毛玻璃效果 */
+.VPNavBar:not(.top) {
+  backdrop-filter: saturate(160%) blur(10px);
+}
+
+.VPNavBar.has-sidebar .content-body,
+.VPNavBar:not(.home) .content-body {
+  background-color: transparent;
+}
+
+/* 侧边栏分组标题层次 */
+.VPSidebarItem.level-0 > .item > .text {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  letter-spacing: 0.01em;
+}
+
+.VPSidebarItem.is-active > .item > .link > .text {
+  font-weight: 600;
+}
+
+/* ============================================================
+ * 文档正文排印
+ * ============================================================ */
+
+.vp-doc {
+  font-size: 15.5px;
+  line-height: 1.78;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4 {
+  text-wrap: balance;
+  scroll-margin-top: calc(var(--vp-nav-height) + 24px);
+}
+
+.vp-doc h1 {
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+}
+
+.vp-doc h2 {
+  margin-top: 2.6rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--vp-c-divider);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.vp-doc h3 {
+  margin-top: 1.85rem;
+  font-weight: 650;
+}
+
+.vp-doc a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.16s ease;
+}
+
+/* 段落与列表 */
+.vp-doc p {
+  margin: 1rem 0;
+}
+
+.vp-doc li + li {
+  margin-top: 0.4rem;
+}
+
+/* 引用块 */
+.vp-doc blockquote {
+  border-left: 3px solid var(--vp-c-brand-1);
+  background-color: var(--vp-c-bg-soft);
+  padding: 0.85rem 1.15rem;
+  border-radius: 0 8px 8px 0;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc blockquote > p {
+  margin: 0.25rem 0;
+}
+
+/* 自定义提示容器：左侧强调条，克制柔和底色 */
+.vp-doc .custom-block {
+  border: 1px solid var(--vp-c-divider);
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 0.95rem 1.15rem 0.9rem;
+  margin: 1.25rem 0;
+}
+
+.vp-doc .custom-block.tip {
+  border-left-color: var(--vp-custom-block-tip-border);
+}
+
+.vp-doc .custom-block.info {
+  border-left-color: var(--vp-custom-block-info-border);
+}
+
+.vp-doc .custom-block.warning {
+  border-left-color: var(--vp-custom-block-warning-border);
+}
+
+.vp-doc .custom-block.danger {
+  border-left-color: var(--vp-custom-block-danger-border);
+}
+
+.vp-doc .custom-block .custom-block-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* 折叠提示块（思考提示） */
+.vp-doc details.details {
+  border: 1px solid var(--vp-c-border);
+  border-left: 3px solid var(--vp-c-brand-1);
+  background-color: var(--vp-c-bg-soft);
+  border-radius: 8px;
+  padding: 0.75rem 1.1rem;
+  margin: 1.1rem 0;
+}
+
+.vp-doc details.details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  user-select: none;
+}
+
+.vp-doc details.details[open] summary {
+  margin-bottom: 0.65rem;
+}
+
+/* 表格：横向可滚动、数字等宽、清晰表头 */
+.vp-doc table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.35rem 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  font-size: 0.925rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vp-doc tbody td code {
+  white-space: nowrap;
+}
+
+.vp-doc thead th {
+  background-color: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-weight: 650;
+  border-bottom: 2px solid var(--vp-c-border);
+  padding: 0.65rem 0.95rem;
+  white-space: nowrap;
+}
+
+.vp-doc tbody td {
+  padding: 0.65rem 0.95rem;
+  border-bottom: 1px solid var(--vp-c-divider);
+  vertical-align: top;
+  min-width: 88px;
+}
+
+.vp-doc tbody tr:nth-child(2n) {
+  background-color: rgba(13, 122, 83, 0.025);
+}
+
+.dark .vp-doc tbody tr:nth-child(2n) {
+  background-color: rgba(52, 199, 139, 0.03);
+}
+
+.vp-doc tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 代码块圆角、边框与字体 */
+.vp-doc div[class*='language-'] {
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+}
+
+/* 正文截图居中、边框、圆角与柔和阴影 */
+.vp-doc img {
+  display: block;
+  margin: 1.35rem auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: var(--rc-shadow-img);
+  cursor: zoom-in;
+}
+
+.vp-doc img.no-zoom {
+  cursor: default;
+  border: none;
+  box-shadow: none;
+}
+
+/* 图注 */
 .img-caption {
   text-align: center;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   color: var(--vp-c-text-2);
-  margin-top: -0.5rem;
-  margin-bottom: 1.5rem;
+  margin-top: -0.75rem;
+  margin-bottom: 1.6rem;
+  line-height: 1.5;
 }
 
 /* 键盘按键样式 */
 .vp-doc kbd {
   display: inline-block;
-  padding: 0.15em 0.45em;
+  padding: 0.14em 0.48em;
   font-family: var(--vp-font-family-mono);
-  font-size: 0.82em;
-  line-height: 1.2;
+  font-size: 0.8em;
+  line-height: 1.25;
   color: var(--vp-c-text-1);
-  background-color: var(--vp-c-bg-soft);
+  background-color: var(--vp-c-bg-elv);
   border: 1px solid var(--vp-c-border);
   border-bottom-width: 2px;
   border-radius: 5px;
@@ -39,14 +414,62 @@
 
 .medium-zoom-image--opened {
   z-index: 201;
+  cursor: zoom-out;
 }
 
-/* 任务列表复选框对齐 */
+/* Markdown 任务列表复选框对齐 */
 .vp-doc .task-list-item {
   list-style-type: none;
+  padding-left: 0;
+}
+
+.vp-doc .contains-task-list {
+  padding-left: 0.25rem;
 }
 
 .vp-doc .task-list-item-checkbox {
   margin-right: 0.5rem;
+  accent-color: var(--vp-c-brand-1);
+  width: 15px;
+  height: 15px;
   vertical-align: middle;
+}
+
+/* ============================================================
+ * View Transition 深浅色平滑切换
+ * ============================================================ */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root),
+.dark::view-transition-new(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root),
+.dark::view-transition-old(root) {
+  z-index: 9999;
+}
+
+/* ============================================================
+ * 首页全宽页面容器调整
+ * ============================================================ */
+
+.VPPage {
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

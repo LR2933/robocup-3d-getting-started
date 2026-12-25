@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lr2933.github.io/robocup-3d-getting-started/sitemap.xml

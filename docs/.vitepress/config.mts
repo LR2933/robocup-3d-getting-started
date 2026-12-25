@@ -4,14 +4,35 @@ import taskLists from 'markdown-it-task-lists'
 export default defineConfig({
   lang: 'zh-CN',
   title: 'RoboCup 3D 仿真入门指南',
-  description: '安徽理工大学 RoboCup 实验室 3D 仿真组入门指南、环境搭建与任务文档',
+  description: '安徽理工大学 RoboCup 实验室 3D 仿真组入门指南、环境搭建、底层架构导读与任务文档',
   base: '/robocup-3d-getting-started/',
   cleanUrls: true,
   lastUpdated: true,
 
+  sitemap: {
+    hostname: 'https://lr2933.github.io/robocup-3d-getting-started/'
+  },
+
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/robocup-3d-getting-started/favicon.svg' }],
+    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#f8faf9' }],
+    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#0e1513' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:locale', content: 'zh_CN' }],
+    ['meta', { property: 'og:title', content: 'RoboCup 3D 仿真入门指南' }],
+    ['meta', { property: 'og:description', content: '安徽理工大学 RoboCup 实验室 3D 仿真组入门指南、环境搭建、底层架构导读与任务文档' }]
+  ],
+
   markdown: {
     image: {
       lazyLoading: true
+    },
+    container: {
+      tipLabel: '提示',
+      warningLabel: '注意',
+      dangerLabel: '警告',
+      infoLabel: '说明',
+      detailsLabel: '展开查看'
     },
     config(md) {
       md.use(taskLists)
@@ -19,8 +40,11 @@ export default defineConfig({
   },
 
   themeConfig: {
+    logo: '/logo.svg',
+    siteTitle: 'RoboCup 3D 指南',
+
     nav: [
-      { text: '首页', link: '/' },
+      { text: '导学', link: '/guide/overview', activeMatch: '/guide/' },
       { text: '环境搭建', link: '/environment/linux-overview', activeMatch: '/environment/' },
       { text: '必备基础', link: '/basics/linux-shell', activeMatch: '/basics/' },
       { text: '项目实战', link: '/project/quick-start', activeMatch: '/project/' },
@@ -28,6 +52,12 @@ export default defineConfig({
     ],
 
     sidebar: [
+      {
+        text: '导学',
+        items: [
+          { text: '认识 RoboCup 3D 与学习路线', link: '/guide/overview' }
+        ]
+      },
       {
         text: '环境搭建',
         items: [
@@ -47,7 +77,9 @@ export default defineConfig({
       {
         text: '项目实战',
         items: [
-          { text: '快速启动仿真与底层代码', link: '/project/quick-start' }
+          { text: '快速启动仿真与底层代码', link: '/project/quick-start' },
+          { text: '底层代码架构与读码指南', link: '/project/codebase-guide' },
+          { text: '常见问题与排错手册', link: '/project/troubleshooting' }
         ]
       },
       {
@@ -88,16 +120,19 @@ export default defineConfig({
 
     outline: {
       level: [2, 3],
-      label: '页面导航'
+      label: '本页目录'
     },
 
     docFooter: {
-      prev: '上一页',
-      next: '下一页'
+      prev: '上一篇',
+      next: '下一篇'
     },
 
     lastUpdated: {
-      text: '最后更新于'
+      text: '最后更新于',
+      formatOptions: {
+        dateStyle: 'medium'
+      }
     },
 
     editLink: {
@@ -107,7 +142,7 @@ export default defineConfig({
 
     returnToTopLabel: '回到顶部',
     sidebarMenuLabel: '菜单',
-    darkModeSwitchLabel: '主题',
+    darkModeSwitchLabel: '外观主题',
     lightModeSwitchTitle: '切换到浅色模式',
     darkModeSwitchTitle: '切换到深色模式',
 
@@ -116,7 +151,7 @@ export default defineConfig({
     ],
 
     footer: {
-      message: '安徽理工大学 RoboCup 实验室 3D 仿真组',
+      message: '安徽理工大学 RoboCup 实验室 · 3D 仿真组',
       copyright: 'Copyright © 安徽理工大学 RoboCup 实验室'
     }
   }
