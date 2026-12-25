@@ -49,7 +49,7 @@ RoboCup 3D 仿真组（Soccer Simulation 3D）是机器人在虚拟物理世界�
 
 | 阶段 | 包含内容 | 预计投入 | 完成标志 |
 | --- | --- | --- | --- |
-| **一、环境搭建** | [Linux 环境选型](../environment/linux-overview.md)、[Ubuntu 双系统安装](../environment/ubuntu-dual-boot.md)、[从源码安装服务器](../environment/server-from-source.md) | 2–4 小时 | 电脑能启动进入 Ubuntu 24.04 桌面 |
+| **一、环境搭建** | [Linux 环境选型](../environment/linux-overview.md)、[Ubuntu 双系统安装](../environment/ubuntu-dual-boot.md) | 2–4 小时 | 电脑能启动进入 Ubuntu 24.04 桌面 |
 | **二、必备基础** | [Linux 与 Shell 入门](../basics/linux-shell.md)、[Git 与 GitHub 协作](../basics/git-github.md)、[Python 与面向对象编程](../basics/python-oop.md) | 1–2 周 | 能用终端操作文件、用 SSH 推送 GitHub、理解类与对象 |
 | **三、项目实战** | [快速启动仿真](../project/quick-start.md)、[底层代码架构导读](../project/codebase-guide.md)、[常见问题与排错](../project/troubleshooting.md) | 2–3 小时 | MuJoCo 窗口显示 `BeforeKickOff` 并看到球员上场 |
 | **四、任务与作业** | [3D 组任务清单](../tasks/task-list.md)、[暑期作业：OOP](../tasks/oop-homework.md) | 暑期持续 | 完成 7v7 改造、守门员与比赛状态逻辑，并提交 OOP 作业 |

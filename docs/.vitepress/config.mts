@@ -66,8 +66,7 @@ export default defineConfig({
         text: '环境搭建',
         items: [
           { text: 'Linux 环境选型', link: '/environment/linux-overview' },
-          { text: 'Ubuntu 双系统安装教程', link: '/environment/ubuntu-dual-boot' },
-          { text: '从源码安装服务器', link: '/environment/server-from-source' }
+          { text: 'Ubuntu 双系统安装教程', link: '/environment/ubuntu-dual-boot' }
         ]
       },
       {

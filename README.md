@@ -13,8 +13,7 @@ docs/
 │   └── overview.md              # 导学：认识 RoboCup 3D 与四阶段学习路线
 ├── environment/
 │   ├── linux-overview.md        # Linux 环境选型与装机前检查
-│   ├── ubuntu-dual-boot.md      # Ubuntu 24.04 双系统图文安装教程
-│   └── server-from-source.md    # 从源码安装 rcssservermj
+│   └── ubuntu-dual-boot.md      # Ubuntu 24.04 双系统图文安装教程
 ├── basics/
 │   ├── linux-shell.md           # Linux 与 Shell 入门
 │   ├── git-github.md            # Git 与 GitHub 协作（SSH / lazygit）

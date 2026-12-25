@@ -47,11 +47,10 @@ const STAGES = [
     num: '01',
     title: '环境搭建',
     duration: '约 2–4 小时',
-    goal: '在原生硬件性能上装好 Ubuntu 24.04 双系统，并了解源码编译服务器的方法。',
+    goal: '对比常见 Linux 方案，在原生硬件性能上装好 Ubuntu 24.04 双系统并完成基础配置。',
     lessons: [
       { text: 'Linux 环境选型', link: '/environment/linux-overview' },
-      { text: 'Ubuntu 双系统安装教程', link: '/environment/ubuntu-dual-boot' },
-      { text: '从源码安装服务器', link: '/environment/server-from-source' }
+      { text: 'Ubuntu 双系统安装教程', link: '/environment/ubuntu-dual-boot' }
     ]
   },
   {
