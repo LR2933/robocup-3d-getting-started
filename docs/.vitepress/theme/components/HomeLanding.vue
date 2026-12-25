@@ -353,14 +353,14 @@ const activePlayer = computed(
 
 .cta-primary {
   background-color: var(--vp-c-brand-1);
-  color: #ffffff;
+  color: var(--rc-btn-primary-text);
   border: 1px solid var(--vp-c-brand-1);
 }
 
 .cta-primary:hover {
   background-color: var(--vp-c-brand-2);
   border-color: var(--vp-c-brand-2);
-  color: #ffffff;
+  color: var(--rc-btn-primary-text);
 }
 
 .cta-secondary {

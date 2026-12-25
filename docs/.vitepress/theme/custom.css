@@ -37,6 +37,8 @@
   /* 辅色与球场语义令牌 */
   --rc-accent: #c97a16;
   --rc-accent-soft: rgba(201, 122, 22, 0.12);
+  --rc-btn-primary-text: #ffffff;
+  --rc-btn-accent-text: #ffffff;
   --rc-pitch-surface: #0f5c41;
   --rc-pitch-stripe: #13684a;
   --rc-pitch-line: rgba(235, 248, 242, 0.8);
@@ -105,6 +107,8 @@
 
   --rc-accent: #f0a43c;
   --rc-accent-soft: rgba(240, 164, 60, 0.15);
+  --rc-btn-primary-text: #091712;
+  --rc-btn-accent-text: #1b1202;
   --rc-pitch-surface: #0e4a35;
   --rc-pitch-stripe: #12563e;
   --rc-pitch-line: rgba(220, 244, 234, 0.72);

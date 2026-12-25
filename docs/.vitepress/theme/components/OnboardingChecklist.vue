@@ -479,7 +479,7 @@ function groupDoneCount(group: ChecklistGroup): number {
 .btn-danger:hover {
   border-color: var(--rc-accent);
   background-color: var(--rc-accent);
-  color: #ffffff;
+  color: var(--rc-btn-accent-text);
 }
 
 @media (max-width: 600px) {
