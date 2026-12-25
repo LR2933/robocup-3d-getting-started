@@ -15,8 +15,8 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/robocup-3d-getting-started/favicon.svg' }],
-    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#f8faf9' }],
-    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#0e1513' }],
+    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#ffffff' }],
+    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#0d1117' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:locale', content: 'zh_CN' }],
     ['meta', { property: 'og:title', content: 'RoboCup 3D 仿真入门指南' }],

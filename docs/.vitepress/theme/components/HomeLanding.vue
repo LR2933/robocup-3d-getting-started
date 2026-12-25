@@ -352,14 +352,14 @@ const activePlayer = computed(
 }
 
 .cta-primary {
-  background-color: var(--vp-c-brand-1);
+  background-color: var(--rc-btn-primary-bg);
   color: var(--rc-btn-primary-text);
-  border: 1px solid var(--vp-c-brand-1);
+  border: 1px solid var(--rc-btn-primary-bg);
 }
 
 .cta-primary:hover {
-  background-color: var(--vp-c-brand-2);
-  border-color: var(--vp-c-brand-2);
+  background-color: var(--rc-btn-primary-hover);
+  border-color: var(--rc-btn-primary-hover);
   color: var(--rc-btn-primary-text);
 }
 
@@ -554,7 +554,11 @@ const activePlayer = computed(
   color: var(--vp-c-brand-1);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(13, 122, 83, 0.35);
+  text-decoration-color: rgba(9, 105, 218, 0.32);
+}
+
+.dark .pf-action {
+  text-decoration-color: rgba(88, 166, 255, 0.38);
 }
 
 .pathfinder-item:hover .pf-action {

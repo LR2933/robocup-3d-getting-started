@@ -1,8 +1,8 @@
 /* ============================================================
  * RoboCup 3D 仿真入门指南 · 专属视觉设计令牌
- * 主色：绿茵翡翠 (#0D7A53 / #34C78B)
+ * 主色：冷静工程蓝 (#0969DA / #58A6FF)
  * 辅色：警示琥珀 (#C97A16 / #F0A43C) —— 用于守门员标识与重要警示
- * 底色：矿物石板白 (#F8FAF9) / 深邃夜场绿黑 (#0E1513)
+ * 底色：纯净白 (#FFFFFF) / 深炭黑 (#0D1117)
  * ============================================================ */
 
 :root {
@@ -14,29 +14,31 @@
     'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular,
     Menlo, Monaco, Consolas, monospace;
 
-  /* 品牌色：绿茵翡翠 */
-  --vp-c-brand-1: #0d7a53;
-  --vp-c-brand-2: #095e3f;
-  --vp-c-brand-3: #0f8a5e;
-  --vp-c-brand-soft: rgba(13, 122, 83, 0.1);
+  /* 品牌色：冷静工程蓝（GitHub / Apple 开发者文档风格） */
+  --vp-c-brand-1: #0969da;
+  --vp-c-brand-2: #0550ae;
+  --vp-c-brand-3: #218bff;
+  --vp-c-brand-soft: rgba(9, 105, 218, 0.08);
 
   /* 表面与文本 */
-  --vp-c-bg: #f8faf9;
-  --vp-c-bg-alt: #f1f5f3;
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f6f8fa;
   --vp-c-bg-elv: #ffffff;
-  --vp-c-bg-soft: #eef3f0;
+  --vp-c-bg-soft: #f6f8fa;
 
-  --vp-c-border: #d5e0db;
-  --vp-c-divider: #dce5e1;
-  --vp-c-gutter: #e2eae6;
+  --vp-c-border: #d0d7de;
+  --vp-c-divider: #e5e7eb;
+  --vp-c-gutter: #eaeef2;
 
-  --vp-c-text-1: #12201c;
-  --vp-c-text-2: #465b54;
-  --vp-c-text-3: #647a72;
+  --vp-c-text-1: #1f2328;
+  --vp-c-text-2: #59636e;
+  --vp-c-text-3: #6e7781;
 
   /* 辅色与球场语义令牌 */
   --rc-accent: #c97a16;
   --rc-accent-soft: rgba(201, 122, 22, 0.12);
+  --rc-btn-primary-bg: #0969da;
+  --rc-btn-primary-hover: #0550ae;
   --rc-btn-primary-text: #ffffff;
   --rc-btn-accent-text: #ffffff;
   --rc-pitch-surface: #0f5c41;
@@ -44,23 +46,27 @@
   --rc-pitch-line: rgba(235, 248, 242, 0.8);
   --rc-pitch-border: #0a4430;
   --rc-surface-card: #ffffff;
-  --rc-card-border: #d8e2dd;
-  --rc-shadow-soft: 0 2px 14px rgba(18, 32, 28, 0.06);
-  --rc-shadow-img: 0 6px 24px rgba(18, 32, 28, 0.1);
+  --rc-card-border: #d8dee4;
+  --rc-shadow-soft: 0 1px 3px rgba(31, 35, 40, 0.06), 0 4px 14px rgba(31, 35, 40, 0.04);
+  --rc-shadow-img: 0 6px 24px rgba(31, 35, 40, 0.09);
+
+  /* 行内代码克制中性化 */
+  --vp-code-color: #1f2328;
+  --vp-code-bg: rgba(175, 184, 193, 0.2);
 
   /* 导航与布局 */
   --vp-nav-height: 64px;
-  --vp-nav-bg-color: rgba(248, 250, 249, 0.88);
-  --vp-sidebar-bg-color: #f3f7f5;
-  --vp-local-nav-bg-color: rgba(248, 250, 249, 0.92);
+  --vp-nav-bg-color: rgba(255, 255, 255, 0.9);
+  --vp-sidebar-bg-color: #f6f8fa;
+  --vp-local-nav-bg-color: rgba(255, 255, 255, 0.92);
 
   /* 自定义容器配色 */
-  --vp-custom-block-tip-border: #0d7a53;
-  --vp-custom-block-tip-text: #095e3f;
-  --vp-custom-block-tip-bg: rgba(13, 122, 83, 0.07);
-  --vp-custom-block-info-border: #3a756c;
-  --vp-custom-block-info-text: #27564f;
-  --vp-custom-block-info-bg: rgba(58, 117, 108, 0.07);
+  --vp-custom-block-tip-border: #0969da;
+  --vp-custom-block-tip-text: #0550ae;
+  --vp-custom-block-tip-bg: rgba(9, 105, 218, 0.06);
+  --vp-custom-block-info-border: #6e7781;
+  --vp-custom-block-info-text: #424a53;
+  --vp-custom-block-info-bg: #f6f8fa;
   --vp-custom-block-warning-border: #c97a16;
   --vp-custom-block-warning-text: #8c5209;
   --vp-custom-block-warning-bg: rgba(201, 122, 22, 0.08);
@@ -69,65 +75,71 @@
   --vp-custom-block-danger-bg: rgba(192, 57, 43, 0.08);
 
   /* 代码块（浅色模式配合 Shiki light 高亮，保证高对比度） */
-  --vp-code-line-highlight-color: rgba(13, 122, 83, 0.09);
-  --vp-code-block-bg: #f1f5f3;
-  --vp-code-block-color: #182722;
-  --vp-code-tab-bg: #e7eeea;
-  --vp-code-tab-divider: #d2ddd7;
-  --vp-code-tab-text-color: #465b54;
-  --vp-code-tab-hover-text-color: #12201c;
-  --vp-code-tab-active-text-color: #0d7a53;
-  --vp-code-tab-active-bar-color: #0d7a53;
-  --vp-code-copy-code-bg: #e5ede9;
-  --vp-code-copy-code-hover-bg: #d9e4de;
-  --vp-code-copy-code-hover-border-color: #b7c8c0;
-  --vp-code-copy-code-active-text: #0d7a53;
+  --vp-code-line-highlight-color: rgba(9, 105, 218, 0.08);
+  --vp-code-block-bg: #f6f8fa;
+  --vp-code-block-color: #1f2328;
+  --vp-code-tab-bg: #eef1f5;
+  --vp-code-tab-divider: #d8dee4;
+  --vp-code-tab-text-color: #59636e;
+  --vp-code-tab-hover-text-color: #1f2328;
+  --vp-code-tab-active-text-color: #0969da;
+  --vp-code-tab-active-bar-color: #0969da;
+  --vp-code-copy-code-bg: #eef1f5;
+  --vp-code-copy-code-hover-bg: #e2e7ee;
+  --vp-code-copy-code-hover-border-color: #c5cdd6;
+  --vp-code-copy-code-active-text: #0969da;
 
   color-scheme: light;
 }
 
 .dark {
-  --vp-c-brand-1: #34c78b;
-  --vp-c-brand-2: #52d9a1;
-  --vp-c-brand-3: #28b079;
-  --vp-c-brand-soft: rgba(52, 199, 139, 0.14);
+  --vp-c-brand-1: #58a6ff;
+  --vp-c-brand-2: #79c0ff;
+  --vp-c-brand-3: #388bfd;
+  --vp-c-brand-soft: rgba(88, 166, 255, 0.12);
 
-  --vp-c-bg: #0e1513;
-  --vp-c-bg-alt: #0b110f;
-  --vp-c-bg-elv: #1a2824;
-  --vp-c-bg-soft: #15201d;
+  --vp-c-bg: #0d1117;
+  --vp-c-bg-alt: #090d12;
+  --vp-c-bg-elv: #161b22;
+  --vp-c-bg-soft: #161b22;
 
-  --vp-c-border: #253631;
-  --vp-c-divider: #20302b;
-  --vp-c-gutter: #1b2824;
+  --vp-c-border: #30363d;
+  --vp-c-divider: #21262d;
+  --vp-c-gutter: #21262d;
 
-  --vp-c-text-1: #e7f0ec;
-  --vp-c-text-2: #9eb2aa;
-  --vp-c-text-3: #7d938b;
+  --vp-c-text-1: #e6edf3;
+  --vp-c-text-2: #8b949e;
+  --vp-c-text-3: #6e7681;
 
   --rc-accent: #f0a43c;
   --rc-accent-soft: rgba(240, 164, 60, 0.15);
-  --rc-btn-primary-text: #091712;
+  --rc-btn-primary-bg: #1f6feb;
+  --rc-btn-primary-hover: #388bfd;
+  --rc-btn-primary-text: #ffffff;
   --rc-btn-accent-text: #1b1202;
   --rc-pitch-surface: #0e4a35;
   --rc-pitch-stripe: #12563e;
   --rc-pitch-line: rgba(220, 244, 234, 0.72);
   --rc-pitch-border: #1d6d50;
-  --rc-surface-card: #131e1b;
-  --rc-card-border: #243530;
+  --rc-surface-card: #161b22;
+  --rc-card-border: #30363d;
   --rc-shadow-soft: 0 2px 16px rgba(0, 0, 0, 0.28);
   --rc-shadow-img: 0 8px 28px rgba(0, 0, 0, 0.42);
 
-  --vp-nav-bg-color: rgba(14, 21, 19, 0.88);
-  --vp-sidebar-bg-color: #101916;
-  --vp-local-nav-bg-color: rgba(14, 21, 19, 0.92);
+  /* 行内代码克制中性化 */
+  --vp-code-color: #e6edf3;
+  --vp-code-bg: rgba(110, 118, 129, 0.22);
 
-  --vp-custom-block-tip-border: #34c78b;
-  --vp-custom-block-tip-text: #7be3b7;
-  --vp-custom-block-tip-bg: rgba(52, 199, 139, 0.1);
-  --vp-custom-block-info-border: #5da69b;
-  --vp-custom-block-info-text: #9bd1c8;
-  --vp-custom-block-info-bg: rgba(93, 166, 155, 0.1);
+  --vp-nav-bg-color: rgba(13, 17, 23, 0.9);
+  --vp-sidebar-bg-color: #0d1117;
+  --vp-local-nav-bg-color: rgba(13, 17, 23, 0.92);
+
+  --vp-custom-block-tip-border: #58a6ff;
+  --vp-custom-block-tip-text: #9ecbff;
+  --vp-custom-block-tip-bg: rgba(56, 139, 253, 0.1);
+  --vp-custom-block-info-border: #6e7681;
+  --vp-custom-block-info-text: #b1bac4;
+  --vp-custom-block-info-bg: rgba(110, 118, 129, 0.12);
   --vp-custom-block-warning-border: #f0a43c;
   --vp-custom-block-warning-text: #f7c77e;
   --vp-custom-block-warning-bg: rgba(240, 164, 60, 0.11);
@@ -135,19 +147,19 @@
   --vp-custom-block-danger-text: #f3a198;
   --vp-custom-block-danger-bg: rgba(226, 106, 92, 0.11);
 
-  --vp-code-line-highlight-color: rgba(52, 199, 139, 0.14);
-  --vp-code-block-bg: #0c1311;
-  --vp-code-block-color: #e2ede8;
-  --vp-code-tab-bg: #0a100e;
-  --vp-code-tab-divider: rgba(255, 255, 255, 0.08);
-  --vp-code-tab-text-color: #9eb2aa;
-  --vp-code-tab-hover-text-color: #e7f0ec;
-  --vp-code-tab-active-text-color: #34c78b;
-  --vp-code-tab-active-bar-color: #34c78b;
-  --vp-code-copy-code-bg: #15201d;
-  --vp-code-copy-code-hover-bg: #1d2d28;
-  --vp-code-copy-code-hover-border-color: #324a42;
-  --vp-code-copy-code-active-text: #34c78b;
+  --vp-code-line-highlight-color: rgba(56, 139, 253, 0.14);
+  --vp-code-block-bg: #161b22;
+  --vp-code-block-color: #e6edf3;
+  --vp-code-tab-bg: #0d1117;
+  --vp-code-tab-divider: #21262d;
+  --vp-code-tab-text-color: #8b949e;
+  --vp-code-tab-hover-text-color: #e6edf3;
+  --vp-code-tab-active-text-color: #58a6ff;
+  --vp-code-tab-active-bar-color: #58a6ff;
+  --vp-code-copy-code-bg: #21262d;
+  --vp-code-copy-code-hover-bg: #30363d;
+  --vp-code-copy-code-hover-border-color: #484f58;
+  --vp-code-copy-code-active-text: #58a6ff;
 
   color-scheme: dark;
 }
@@ -350,11 +362,11 @@ html {
 }
 
 .vp-doc tbody tr:nth-child(2n) {
-  background-color: rgba(13, 122, 83, 0.025);
+  background-color: rgba(208, 215, 222, 0.22);
 }
 
 .dark .vp-doc tbody tr:nth-child(2n) {
-  background-color: rgba(52, 199, 139, 0.03);
+  background-color: rgba(110, 118, 129, 0.08);
 }
 
 .vp-doc tbody tr:last-child td {

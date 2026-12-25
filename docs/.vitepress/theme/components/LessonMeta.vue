@@ -126,12 +126,12 @@ const hasMeta = computed(() =>
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(13, 122, 83, 0.35);
+  text-decoration-color: rgba(9, 105, 218, 0.32);
   transition: color 0.16s ease, text-decoration-color 0.16s ease;
 }
 
 .dark .lesson-prereq-link {
-  text-decoration-color: rgba(52, 199, 139, 0.4);
+  text-decoration-color: rgba(88, 166, 255, 0.38);
 }
 
 .lesson-prereq-link:hover {
