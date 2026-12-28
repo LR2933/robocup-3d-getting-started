@@ -28,7 +28,8 @@ docs/
 │   ├── linux-overview.md         # Linux 环境选型与装前准备
 │   ├── ubuntu-dual-boot.md       # Ubuntu 双系统图文安装教程
 │   ├── ubuntu-post-install.md    # 装完 Ubuntu 后的第一小时
-│   └── bonus-neovim.md           # Bonus（选学）：认识 Neovim
+│   ├── bonus-neovim.md           # Bonus（选学）：认识 Neovim（含实机截图）
+│   └── bonus-terminal-tools.md   # Bonus（选学）：实用终端工具（lazygit / yazi / tmux）
 ├── project/                      # 双轨汇合 · 仿真实战
 │   ├── quick-start.md            # 跑起第一场机器人足球
 │   ├── first-code-change.md      # 热身：5 分钟完成第一次改代码

@@ -103,6 +103,13 @@ const GROUPS: ChecklistGroup[] = [
         hint: '纯兴趣拓展，不影响主线学习',
         link: '/environment/bonus-neovim',
         linkText: '认识 Neovim'
+      },
+      {
+        id: 'env-tools-bonus',
+        label: '[选学 Bonus] 认识实用终端工具（lazygit / yazi / tmux）',
+        hint: '可视化 Git、终端文件浏览与分屏后台运行',
+        link: '/environment/bonus-terminal-tools',
+        linkText: '终端工具'
       }
     ]
   },

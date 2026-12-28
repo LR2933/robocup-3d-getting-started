@@ -82,7 +82,8 @@ export default defineConfig({
           { text: 'Linux 环境选型与装前准备', link: '/environment/linux-overview' },
           { text: 'Ubuntu 双系统安装教程', link: '/environment/ubuntu-dual-boot' },
           { text: '装完 Ubuntu 后的第一小时', link: '/environment/ubuntu-post-install' },
-          { text: 'Bonus：认识 Neovim', link: '/environment/bonus-neovim' }
+          { text: 'Bonus：认识 Neovim', link: '/environment/bonus-neovim' },
+          { text: 'Bonus：实用终端工具', link: '/environment/bonus-terminal-tools' }
         ]
       },
       {

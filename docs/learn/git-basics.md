@@ -150,6 +150,8 @@ git push -u origin main
 ![lazygit 界面截图](../assets/images/guide/lazygit.webp)
 
 <p class="img-caption">lazygit 界面截图</p>
+
+Ubuntu 24.04 安装步骤与常用快捷键详见 [Bonus：实用终端工具（lazygit / yazi / tmux）](../environment/bonus-terminal-tools.md)。
 :::
 
 ::: details 展开查看：把拉下来的底层代码变成自己的独立仓库
