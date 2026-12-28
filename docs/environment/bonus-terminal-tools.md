@@ -58,6 +58,10 @@ lazygit --version
 
 只用 `cd` 和 `ls` 翻深层文件夹有时挺累的。**yazi** 是用 Rust 写的终端文件管理器：三栏布局（上级目录 / 当前目录 / 右侧实时预览），按键习惯和 Neovim 一致，不仅能**秒级预览代码、文本、图片甚至 PDF**，以后 SSH 连到没有图形桌面的实验室服务器时，管文件一样像本地资源管理器一样顺手！
 
+![yazi 三栏布局浏览 BahiaRT-MujOCo-base 的 mujococodebase 目录](../assets/images/terminal-tools/yazi.webp)
+
+<p class="img-caption">实机效果：yazi 经典三栏布局浏览 <code>mujococodebase</code>（左栏上级目录、中栏当前目录、右栏实时预览子目录内容）</p>
+
 ### 在 Ubuntu 24.04 安装（官方 APT 源）
 
 ```bash
@@ -104,6 +108,10 @@ function y() {
 
 1. **一个窗口自由分屏**：左半屏跑仿真服务器 `rcssservermj`，右半屏跑 `./start.sh` 和查日志，不用在一堆终端窗口之间来回 Alt+Tab。
 2. **断网不断跑（Detach / Attach）**：以后 SSH 连实验室 GPU 服务器训练机器人好几个小时，只要把训练任务放在 `tmux` 里，就算你合上电脑、宿舍断网，**程序依然在服务器后台稳稳继续跑**；第二天重连 `tmux attach` 还能接着看输出！
+
+![tmux 单窗口分屏组合：左上终端、左下 yazi 文件管理、右侧 Neovim 编辑 decision_maker.py](../assets/images/terminal-tools/tmux-combo.webp)
+
+<p class="img-caption">组合实战：用 tmux 在单个终端窗口内自由分屏——左上角敲命令、左下角用 yazi 逛目录、右半屏用 Neovim 编辑 <code>decision_maker.py</code></p>
 
 ### 安装与核心概念
 
