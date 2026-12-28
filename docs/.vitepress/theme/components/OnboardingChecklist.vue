@@ -39,7 +39,7 @@ const GROUPS: ChecklistGroup[] = [
       {
         id: 'start-ai',
         label: '了解大模型与 AI Agent，并学会正确提问',
-        hint: '重点了解 DeepSeek Harness 与 Google Antigravity',
+        hint: '重点了解 DeepSeek Harness、Google Antigravity 与 ChatGPT App',
         link: '/start/ai-and-agents',
         linkText: 'AI 与 Agent'
       }

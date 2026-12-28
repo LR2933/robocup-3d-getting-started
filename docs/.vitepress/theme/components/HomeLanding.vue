@@ -58,7 +58,7 @@ const TOOLBOX_ITEMS = [
   },
   {
     title: '大模型与 AI Agent 指南',
-    desc: '看懂 LLM 与 Agent 的区别，了解 DeepSeek Harness 与 Google Antigravity 的安装与安全用法。',
+    desc: '看懂 LLM 与 Agent 的区别，了解 DeepSeek Harness、Google Antigravity 与 ChatGPT App 的安装与安全用法。',
     actionText: '了解 AI 工具',
     link: '/start/ai-and-agents'
   },

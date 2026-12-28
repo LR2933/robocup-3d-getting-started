@@ -290,7 +290,7 @@ const TERMS: GlossaryTerm[] = [
     term: 'AI Agent（智能体）',
     english: 'Coding Agent',
     category: 'ai_sim',
-    aliases: 'DeepSeek Harness dsh Antigravity agy OpenCode',
+    aliases: 'DeepSeek Harness dsh Antigravity agy ChatGPT App Codex OpenCode',
     plain: '给大模型装上“手脚”后变成的智能助手：它不只陪你聊天，还能自己打开项目文件、修改代码、运行命令并看报错继续修。',
     analogy: '普通聊天网页是“只动嘴的顾问”，AI Agent 是“能帮你翻资料、敲命令的副驾驶”。',
     link: '/start/ai-and-agents',

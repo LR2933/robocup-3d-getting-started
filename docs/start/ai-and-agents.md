@@ -1,11 +1,11 @@
 ---
 title: 认识大模型与 AI Agent
-description: 用大白话讲清大模型（LLM）与主流格局、AI Agent 是什么，以及 DeepSeek Harness 与 Google Antigravity 的推荐理由和安装教程
+description: 用大白话讲清大模型（LLM）与主流格局、AI Agent 是什么，以及 DeepSeek Harness、Google Antigravity 与 ChatGPT App 的推荐理由和安装教程
 stage: 起步导读
 platform: Windows / Ubuntu 通用
 duration: 20 分钟
 level: 零基础必读
-goal: 分清大模型与 AI Agent，并知道怎么安装 DeepSeek Harness 或 Google Antigravity 作为学习搭子
+goal: 分清大模型与 AI Agent，并知道怎么安装 DeepSeek Harness、Google Antigravity 或 ChatGPT App 作为学习搭子
 ---
 
 # 认识大模型与 AI Agent
@@ -61,7 +61,7 @@ goal: 分清大模型与 AI Agent，并知道怎么安装 DeepSeek Harness 或 G
 
 ## 四、推荐用什么 Agent 与什么模型？怎么安装？
 
-按网络环境、预算和上手难度，本指南重点推荐以下两个主力选择：
+按网络环境、预算和上手难度，本指南重点推荐以下三个主力选择：
 
 ### 主力推荐一：DeepSeek Harness（`dsh`）—— 国产开源首选
 
@@ -140,16 +140,34 @@ pnpm dsh web
 
 ---
 
+### 主力推荐三：ChatGPT 桌面 App —— 一站式集成聊天、Work 模式与 Codex
+
+如果你习惯用 OpenAI 的 **GPT** 系列，现在不用再在多个工具之间来回切换了。官方的 **ChatGPT 桌面 App** 已经把三种常用工作模式整合进了同一个软件里：
+
+- **Chat（聊天模式）**：平时遇到陌生概念、报错信息或英语文档，随手打开就问；
+- **Work 模式**：适合结合本地文件与多来源资料，帮你做调研、整理学习笔记、实验报告、文档和表格；
+- **内置 Codex 编码 Agent**：直接在软件侧边栏里打开本地项目文件夹，阅读多个代码文件、预览代码修改差异（diff）并执行开发任务——**零基础同学不用先折腾命令行，也能直接用上 Codex**。
+
+#### 安装方式
+
+- **Windows / macOS**：前往官方下载页 <https://chatgpt.com/download> 下载安装包。Windows 用户也可以直接在微软商店搜索 **ChatGPT** 安装，或在终端运行：
+  ```powershell
+  winget install --id 9PLM9XGG6VKS -s msstore
+  ```
+- **Ubuntu 用户补充**：ChatGPT 桌面 App 目前主要面向 Windows 与 macOS。如果在 Ubuntu 环境里想使用同款 Codex，可以直接安装终端版 **Codex CLI**（见下表）。
+
+---
+
 ### 其他可选 Agent 速览
 
-除了上面两个主力方案，你也可以按喜好了解：
+除了上面三个主力方案，你也可以按喜好了解：
 
 | 工具 | 形态 | 特点与安装方式 |
 | --- | --- | --- |
 | **VS Code + Cline** | 编辑器侧边栏插件 | 开源免费，在 VS Code 扩展商店搜 `Cline` 安装即可，可自由填入 DeepSeek / Qwen 等 API Key。 |
 | **VS Code + GitHub Copilot** | 编辑器补全与对话 | 大学生可用学校教育邮箱申请 GitHub Student Pack 免费体验。 |
 | **OpenCode** | 开源终端 CLI | 多模型切换极其灵活，Linux/macOS 执行：`curl -fsSL https://opencode.ai/v2/install \| bash` |
-| **Codex CLI** | OpenAI 官方终端 CLI | 适合配合 GPT 使用，执行：`npm install -g @openai/codex`（或官方脚本 `curl -fsSL https://chatgpt.com/codex/install.sh \| sh`） |
+| **Codex CLI** | OpenAI 官方终端 CLI | 适合在 Ubuntu 终端里配合 GPT 使用，执行：`npm install -g @openai/codex`（或官方脚本 `curl -fsSL https://chatgpt.com/codex/install.sh \| sh`） |
 
 ## 五、新手使用 Agent 的 3 条安全红线
 
