@@ -10,15 +10,24 @@ interface PrerequisiteLink {
 const { frontmatter } = useData()
 
 const stage = computed(() => (frontmatter.value.stage as string | undefined) ?? '')
+const platform = computed(() => (frontmatter.value.platform as string | undefined) ?? '')
 const duration = computed(() => (frontmatter.value.duration as string | undefined) ?? '')
 const level = computed(() => (frontmatter.value.level as string | undefined) ?? '')
+const goal = computed(() => (frontmatter.value.goal as string | undefined) ?? '')
 const prerequisites = computed<PrerequisiteLink[]>(() => {
   const raw = frontmatter.value.prerequisites
   return Array.isArray(raw) ? (raw as PrerequisiteLink[]) : []
 })
 
 const hasMeta = computed(() =>
-  Boolean(stage.value || duration.value || level.value || prerequisites.value.length > 0)
+  Boolean(
+    stage.value ||
+      platform.value ||
+      duration.value ||
+      level.value ||
+      goal.value ||
+      prerequisites.value.length > 0
+  )
 )
 </script>
 
@@ -26,6 +35,7 @@ const hasMeta = computed(() =>
   <aside v-if="hasMeta" class="lesson-meta" aria-label="课程信息">
     <div class="lesson-meta-row">
       <span v-if="stage" class="lesson-chip lesson-chip-stage">{{ stage }}</span>
+      <span v-if="platform" class="lesson-chip lesson-chip-platform">{{ platform }}</span>
       <span v-if="duration" class="lesson-item">
         <span class="lesson-label">预计用时</span>
         <span class="lesson-value">{{ duration }}</span>
@@ -34,6 +44,11 @@ const hasMeta = computed(() =>
         <span class="lesson-label">难度</span>
         <span class="lesson-value">{{ level }}</span>
       </span>
+    </div>
+
+    <div v-if="goal" class="lesson-goal">
+      <span class="lesson-label">学完收获</span>
+      <span class="lesson-goal-text">{{ goal }}</span>
     </div>
 
     <div v-if="prerequisites.length > 0" class="lesson-prereqs">
@@ -50,31 +65,32 @@ const hasMeta = computed(() =>
 <style scoped>
 .lesson-meta {
   margin-bottom: 1.5rem;
-  padding: 0.75rem 1rem;
+  padding: 0.8rem 1.05rem;
   border: 1px solid var(--vp-c-divider);
   border-radius: 10px;
   background-color: var(--vp-c-bg-soft);
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: 1.55;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.52rem;
 }
 
 .lesson-meta-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem 1.2rem;
+  gap: 0.55rem 1.05rem;
 }
 
 .lesson-chip {
   display: inline-flex;
   align-items: center;
-  padding: 0.18rem 0.62rem;
+  padding: 0.16rem 0.62rem;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .lesson-chip-stage {
@@ -82,21 +98,40 @@ const hasMeta = computed(() =>
   color: var(--vp-c-brand-1);
 }
 
+.lesson-chip-platform {
+  background-color: var(--rc-accent-soft);
+  color: var(--rc-accent);
+}
+
 .lesson-item {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.4rem;
+  gap: 0.38rem;
 }
 
 .lesson-label {
   color: var(--vp-c-text-3);
   font-size: 0.8125rem;
+  flex-shrink: 0;
 }
 
 .lesson-value {
   color: var(--vp-c-text-1);
   font-weight: 550;
   font-variant-numeric: tabular-nums;
+}
+
+.lesson-goal {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--vp-c-divider);
+}
+
+.lesson-goal-text {
+  color: var(--vp-c-text-1);
+  font-weight: 500;
 }
 
 .lesson-prereqs {
@@ -137,5 +172,12 @@ const hasMeta = computed(() =>
 .lesson-prereq-link:hover {
   color: var(--vp-c-brand-2);
   text-decoration-color: currentColor;
+}
+
+@media (max-width: 560px) {
+  .lesson-goal {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
 }
 </style>

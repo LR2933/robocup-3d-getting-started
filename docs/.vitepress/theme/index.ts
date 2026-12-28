@@ -10,6 +10,9 @@ import OnboardingChecklist from './components/OnboardingChecklist.vue'
 import SimArchDiagram from './components/SimArchDiagram.vue'
 import AgentLoopDiagram from './components/AgentLoopDiagram.vue'
 import GitWorkflowDiagram from './components/GitWorkflowDiagram.vue'
+import LearningTrackDiagram from './components/LearningTrackDiagram.vue'
+import CommandAnatomy from './components/CommandAnatomy.vue'
+import GlossaryExplorer from './components/GlossaryExplorer.vue'
 import './custom.css'
 
 const theme: Theme = {
@@ -22,6 +25,9 @@ const theme: Theme = {
     app.component('SimArchDiagram', SimArchDiagram)
     app.component('AgentLoopDiagram', AgentLoopDiagram)
     app.component('GitWorkflowDiagram', GitWorkflowDiagram)
+    app.component('LearningTrackDiagram', LearningTrackDiagram)
+    app.component('CommandAnatomy', CommandAnatomy)
+    app.component('GlossaryExplorer', GlossaryExplorer)
   },
   setup() {
     const route = useRoute()

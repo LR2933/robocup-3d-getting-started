@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue'
 import { withBase } from 'vitepress'
+import LearningTrackDiagram from './LearningTrackDiagram.vue'
 
 interface HeroPlayer {
   unum: number
@@ -23,77 +24,56 @@ const HERO_PLAYERS: HeroPlayer[] = [
 
 const PATHFINDERS = [
   {
-    audience: '零基础新生',
-    summary: '刚加入实验室，还没有 Linux 环境或 Git / Python 经验。',
-    actionText: '从导学与环境选型开始',
-    link: '/guide/overview'
+    audience: '完全零基础，还没装 Ubuntu',
+    summary: '先看起步导读与电脑通识，用现有 Windows 电脑就能学 VS Code 和 Python。',
+    actionText: '从起步导读开始',
+    link: '/start/overview'
   },
   {
-    audience: '已有 Linux 环境',
-    summary: '机器上已经装好 Ubuntu，希望直接配置 uv 并跑起仿真。',
-    actionText: '进入快速启动教程',
+    audience: '刚参加完装机 / 已有 Ubuntu',
+    summary: '先完成装完 Ubuntu 后的第一小时配置，再按需补基础或启动仿真。',
+    actionText: '查看装后配置',
+    link: '/environment/ubuntu-post-install'
+  },
+  {
+    audience: '有基础，准备装双系统',
+    summary: '跳过基础科普，直接看环境选型与 Ubuntu 24.04 图文安装教程。',
+    actionText: '去装双系统',
+    link: '/environment/linux-overview'
+  },
+  {
+    audience: '环境就绪，直接跑仿真',
+    summary: '熟悉终端与 Python，直接部署仿真服务器与底层球队代码。',
+    actionText: '启动第一场仿真',
     link: '/project/quick-start'
-  },
-  {
-    audience: '已跑通底层代码',
-    summary: 'MuJoCo 画面已正常显示，准备理解架构并着手改球队代码。',
-    actionText: '打开架构导读与实战任务',
-    link: '/tasks/task-list'
   }
 ]
 
-const STAGES = [
+const TOOLBOX_ITEMS = [
   {
-    num: '01',
-    title: '环境搭建',
-    duration: '约 2–4 小时',
-    goal: '对比常见 Linux 方案，在原生硬件性能上装好 Ubuntu 24.04 双系统并完成基础配置。',
-    lessons: [
-      { text: 'Linux 环境选型', link: '/environment/linux-overview' },
-      { text: 'Ubuntu 双系统安装教程', link: '/environment/ubuntu-dual-boot' }
-    ]
+    title: '零基础术语白话词典',
+    desc: '遇到路径、环境变量、SSH、API Key 等陌生词？支持实时搜索与生活类比，一查就懂。',
+    actionText: '打开词典',
+    link: '/reference/glossary'
   },
   {
-    num: '02',
-    title: '必备基础',
-    duration: '约 1–2 周',
-    goal: '能独立在终端操作文件与进程，用 Git 管理每一次改动，并掌握面向对象思维。',
-    lessons: [
-      { text: 'Linux 与 Shell 入门', link: '/basics/linux-shell' },
-      { text: 'Git 与 GitHub 协作', link: '/basics/git-github' },
-      { text: 'Python 与面向对象编程', link: '/basics/python-oop' }
-    ]
+    title: '大模型与 AI Agent 指南',
+    desc: '看懂 LLM 与 Agent 的区别，了解 DeepSeek Harness 与 Google Antigravity 的安装与安全用法。',
+    actionText: '了解 AI 工具',
+    link: '/start/ai-and-agents'
   },
   {
-    num: '03',
-    title: '项目实战',
-    duration: '约 2–3 小时',
-    goal: '用 pipx 与 uv 启动 rcssservermj 服务器，读懂底层代码的感知-决策闭环。',
-    lessons: [
-      { text: '快速启动仿真与底层代码', link: '/project/quick-start' },
-      { text: '底层代码架构与读码指南', link: '/project/codebase-guide' },
-      { text: '常见问题与排错手册', link: '/project/troubleshooting' }
-    ]
+    title: '常见问题与排错手册',
+    desc: '汇总零基础语法报错、双系统时间差、校园网 SSH、端口占用与渲染问题排查方案。',
+    actionText: '查找解决办法',
+    link: '/reference/troubleshooting'
   },
   {
-    num: '04',
-    title: '实战与练习',
-    duration: '按个人节奏推进',
-    goal: '从 7v7 启动脚本、球场与站位改起，通过本地自测巩固 OOP 并向强化学习方向延伸。',
-    lessons: [
-      { text: '3D 仿真实战任务', link: '/tasks/task-list' },
-      { text: 'OOP 专项练习：CS61A', link: '/tasks/oop-homework' }
-    ]
+    title: '实战任务与进度追踪',
+    desc: '勾出你的每一步学习成果，本地自动保存进度，按节奏推进 7v7 底层代码改造。',
+    actionText: '打开任务清单',
+    link: '/project/task-list'
   }
-]
-
-const STACK_ITEMS = [
-  { name: 'Ubuntu 24.04', role: '比赛与开发环境' },
-  { name: 'uv / pipx', role: 'Python 环境与工具' },
-  { name: 'Git / lazygit', role: '版本控制与协作' },
-  { name: 'rcssservermj', role: 'MuJoCo 仿真服务器' },
-  { name: 'BahiaRT Base', role: '底层球员代码框架' },
-  { name: 'PPO / RL', role: '进阶动作训练' }
 ]
 
 const activeUnum = shallowRef<number>(1)
@@ -109,14 +89,13 @@ const activePlayer = computed(
     <section class="hero-section">
       <div class="hero-copy">
         <p class="hero-org">安徽理工大学 RoboCup 实验室 · 3D 仿真组</p>
-        <h1 class="hero-title">从零搭建环境，写下你的第一支仿真球队</h1>
+        <h1 class="hero-title">不会编程也能上手，从零写出你的第一支 3D 仿真足球队</h1>
         <p class="hero-lead">
-          这份入门手册带你按顺序走完 Linux 双系统搭建、Shell / Git / Python 基础、
-          <code>rcssservermj</code> 仿真部署与 <code>BahiaRT-MujOCo-base</code> 底层代码改造，直到独立完成第一轮 7v7 比赛任务。
+          写给完全没有计算机基础的同学——不用焊电路，也不用进组前会写代码。先把基础概念、VS Code、Python 与 AI 工具练顺手，再和 Ubuntu 仿真环境汇合，一步步让 7 名人形机器人在虚拟球场上踢起比赛。
         </p>
         <div class="hero-actions">
-          <a class="cta-primary" :href="withBase('/guide/overview')">开始学习路线</a>
-          <a class="cta-secondary" :href="withBase('/project/quick-start')">快速启动仿真</a>
+          <a class="cta-primary" :href="withBase('/start/overview')">我是零基础，从头开始</a>
+          <a class="cta-secondary" :href="withBase('/project/quick-start')">老手直达：快速启动仿真</a>
         </div>
       </div>
 
@@ -137,9 +116,9 @@ const activePlayer = computed(
           <rect x="506" y="138" width="12" height="54" class="hp-goal" />
 
           <!-- 坐标指示 -->
-          <text x="270" y="22" text-anchor="middle" class="hp-label">55 × 36 m · x ∈ [-27.5, +27.5]</text>
-          <text x="48" y="314" text-anchor="start" class="hp-label">己方 (-X)</text>
-          <text x="492" y="314" text-anchor="end" class="hp-label">敌方 (+X)</text>
+          <text x="270" y="22" text-anchor="middle" class="hp-label">7v7 仿真球场示意 · 点击圆点查看球员位置</text>
+          <text x="48" y="314" text-anchor="start" class="hp-label">己方半场</text>
+          <text x="492" y="314" text-anchor="end" class="hp-label">敌方半场</text>
 
           <!-- 球员节点 -->
           <g
@@ -172,8 +151,8 @@ const activePlayer = computed(
       </div>
     </section>
 
-    <!-- 三入口分流条 -->
-    <section class="pathfinder-section" aria-label="按当前基础选择起点">
+    <!-- 四情景精准分流 -->
+    <section class="pathfinder-section" aria-label="按当前情况选择起点">
       <div class="pathfinder-grid">
         <a
           v-for="item in PATHFINDERS"
@@ -188,78 +167,43 @@ const activePlayer = computed(
       </div>
     </section>
 
-    <!-- 四阶段顺序学习路线 -->
+    <!-- 双轨解耦学习路线 -->
     <section class="curriculum-section" aria-labelledby="curriculum-title">
       <div class="section-head">
-        <h2 id="curriculum-title" class="section-title">四阶段入门路线</h2>
-        <p class="section-desc">推荐按顺序推进；其中 Python / OOP 与项目实战可并行学习。</p>
+        <h2 id="curriculum-title" class="section-title">双轨解耦学习路线</h2>
+        <p class="section-desc">不用被“先装双系统”卡住：编程入门与 Ubuntu 装机拆成两条独立轨道，自由决定先后顺序。</p>
       </div>
-
-      <ol class="stage-list">
-        <li v-for="stage in STAGES" :key="stage.num" class="stage-row">
-          <div class="stage-meta">
-            <span class="stage-num">{{ stage.num }}</span>
-            <h3 class="stage-title">{{ stage.title }}</h3>
-            <span class="stage-duration">{{ stage.duration }}</span>
-          </div>
-          <p class="stage-goal">{{ stage.goal }}</p>
-          <ul class="stage-lessons">
-            <li v-for="lesson in stage.lessons" :key="lesson.link" class="stage-lesson-item">
-              <a class="stage-lesson-link" :href="withBase(lesson.link)">{{ lesson.text }}</a>
-            </li>
-          </ul>
-        </li>
-      </ol>
+      <LearningTrackDiagram />
     </section>
 
-    <!-- 运行架构与工具链 -->
-    <section class="arch-section" aria-labelledby="arch-title">
+    <!-- 新手常用工具箱 -->
+    <section class="toolbox-section" aria-labelledby="toolbox-title">
       <div class="section-head">
-        <h2 id="arch-title" class="section-title">仿真运行架构与工具链</h2>
-        <p class="section-desc">本组基于 MuJoCo 新一代仿真服务器，将物理仿真与球员决策彻底解耦。</p>
+        <h2 id="toolbox-title" class="section-title">随时能用的新手工具箱</h2>
+        <p class="section-desc">学习途中卡壳了、遇到陌生词了，或者想看看 AI 助手怎么装，直接点这里。</p>
       </div>
 
-      <div class="arch-diagram" role="img" aria-label="rcssservermj 与底层代码的通信端口示意">
-        <div class="arch-box arch-server">
-          <span class="arch-box-name">rcssservermj</span>
-          <span class="arch-box-sub">MuJoCo 物理与裁判服务器</span>
-          <div class="arch-ports">
-            <span class="port-tag">TCP 60000 · 球员控制</span>
-            <span class="port-tag">TCP 60001 · 画面监视</span>
-          </div>
-        </div>
-
-        <div class="arch-bridge" aria-hidden="true">
-          <span class="bridge-line" />
-          <span class="bridge-label">实时状态与动作</span>
-          <span class="bridge-line" />
-        </div>
-
-        <div class="arch-box arch-agent">
-          <span class="arch-box-name">BahiaRT-MujOCo-base</span>
-          <span class="arch-box-sub">多进程球员决策代码</span>
-          <div class="arch-ports">
-            <span class="port-tag">world / field · 世界模型</span>
-            <span class="port-tag">decision_maker · 战术决策</span>
-          </div>
-        </div>
+      <div class="toolbox-grid">
+        <a
+          v-for="item in TOOLBOX_ITEMS"
+          :key="item.link"
+          class="toolbox-card"
+          :href="withBase(item.link)"
+        >
+          <h3 class="tb-title">{{ item.title }}</h3>
+          <p class="tb-desc">{{ item.desc }}</p>
+          <span class="tb-action">{{ item.actionText }}</span>
+        </a>
       </div>
-
-      <dl class="stack-grid">
-        <div v-for="item in STACK_ITEMS" :key="item.name" class="stack-item">
-          <dt class="stack-name">{{ item.name }}</dt>
-          <dd class="stack-role">{{ item.role }}</dd>
-        </div>
-      </dl>
     </section>
 
     <!-- 协作收尾 -->
     <section class="contrib-section" aria-labelledby="contrib-title">
       <div class="contrib-body">
         <div>
-          <h2 id="contrib-title" class="contrib-title">发现问题或有更好的经验？</h2>
+          <h2 id="contrib-title" class="contrib-title">发现哪里没看懂，或有更好的踩坑经验？</h2>
           <p class="contrib-desc">
-            文档源码托管于 GitHub，欢迎实验室同学在踩坑后提交 Pull Request 补充截图、排错方案或学习笔记。
+            文档源码托管于 GitHub，欢迎实验室同学在入门后提交 Pull Request 补充截图、通俗解释或排错方案。
           </p>
         </div>
         <div class="contrib-actions">
@@ -271,7 +215,7 @@ const activePlayer = computed(
           >
             访问 GitHub 仓库
           </a>
-          <a class="cta-text" :href="withBase('/project/troubleshooting')">查看排错手册</a>
+          <a class="cta-text" :href="withBase('/reference/troubleshooting')">查看排错手册</a>
         </div>
       </div>
     </section>
@@ -303,9 +247,9 @@ const activePlayer = computed(
 
 .hero-title {
   margin: 0;
-  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-size: clamp(1.95rem, 3.4vw, 2.75rem);
   font-weight: 800;
-  line-height: 1.18;
+  line-height: 1.2;
   letter-spacing: -0.025em;
   color: var(--vp-c-text-1);
   text-wrap: balance;
@@ -317,17 +261,6 @@ const activePlayer = computed(
   line-height: 1.75;
   color: var(--vp-c-text-2);
   max-width: 54ch;
-}
-
-.hero-lead code {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.88em;
-  padding: 0.12em 0.38em;
-  border-radius: 5px;
-  background-color: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-1);
-  border: 1px solid var(--vp-c-divider);
-  white-space: nowrap;
 }
 
 .hero-actions {
@@ -432,10 +365,9 @@ const activePlayer = computed(
 }
 
 .hp-label {
-  fill: rgba(235, 248, 242, 0.82);
-  font-family: var(--vp-font-family-mono);
+  fill: rgba(235, 248, 242, 0.86);
+  font-family: var(--vp-font-family-base);
   font-size: 11px;
-  font-variant-numeric: tabular-nums;
 }
 
 .hp-node {
@@ -511,7 +443,7 @@ const activePlayer = computed(
   text-underline-offset: 3px;
 }
 
-/* Pathfinder strip */
+/* 4-way Pathfinder strip */
 .pathfinder-section {
   border-top: 1px solid var(--vp-c-divider);
   border-bottom: 1px solid var(--vp-c-divider);
@@ -520,8 +452,8 @@ const activePlayer = computed(
 
 .pathfinder-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem 2rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem 1.65rem;
 }
 
 .pathfinder-item {
@@ -531,24 +463,25 @@ const activePlayer = computed(
   text-decoration: none;
   padding: 0.25rem 0;
   border-radius: 6px;
-  transition: color 0.16s ease;
 }
 
 .pf-audience {
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--vp-c-text-1);
+  line-height: 1.4;
 }
 
 .pf-summary {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.6;
   color: var(--vp-c-text-2);
 }
 
 .pf-action {
-  margin-top: 0.2rem;
-  font-size: 0.88rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--vp-c-brand-1);
   text-decoration: underline;
@@ -565,14 +498,14 @@ const activePlayer = computed(
   text-decoration-color: currentColor;
 }
 
-/* Curriculum rail */
+/* Curriculum & Toolbox sections */
 .curriculum-section,
-.arch-section {
+.toolbox-section {
   padding-top: 3.5rem;
 }
 
 .section-head {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
 }
 
 .section-title {
@@ -589,187 +522,62 @@ const activePlayer = computed(
   color: var(--vp-c-text-2);
 }
 
-.stage-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--vp-c-divider);
-}
-
-.stage-row {
+.toolbox-grid {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 1rem 2rem;
-  padding: 1.45rem 0;
-  border-bottom: 1px solid var(--vp-c-divider);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-.stage-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.stage-num {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--vp-c-brand-1);
-  font-variant-numeric: tabular-nums;
-}
-
-.stage-title {
-  margin: 0;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-}
-
-.stage-duration {
-  font-size: 0.82rem;
-  color: var(--vp-c-text-3);
-}
-
-.stage-goal {
-  margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.7;
-  color: var(--vp-c-text-2);
-}
-
-.stage-lessons {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.toolbox-card {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+  padding: 1.2rem 1.3rem;
+  border-radius: 12px;
+  border: 1px solid var(--rc-card-border);
+  background-color: var(--rc-surface-card);
+  box-shadow: var(--rc-shadow-soft);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.16s ease;
 }
 
-.stage-lesson-link {
-  display: inline-block;
-  font-size: 0.9rem;
-  font-weight: 550;
+.toolbox-card:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.tb-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
   color: var(--vp-c-text-1);
+}
+
+.tb-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--vp-c-text-2);
+}
+
+.tb-action {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: var(--vp-c-border);
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  text-decoration-color: rgba(9, 105, 218, 0.32);
 }
 
-.stage-lesson-link:hover {
-  color: var(--vp-c-brand-1);
-  text-decoration-color: var(--vp-c-brand-1);
+.dark .tb-action {
+  text-decoration-color: rgba(88, 166, 255, 0.38);
 }
 
-/* Architecture diagram */
-.arch-diagram {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
-  align-items: center;
-  gap: 1rem;
-  padding: 1.5rem;
-  border: 1px solid var(--rc-card-border);
-  border-radius: 12px;
-  background-color: var(--rc-surface-card);
-}
-
-.arch-box {
-  padding: 1.1rem 1.2rem;
-  border-radius: 10px;
-  border: 1px solid var(--vp-c-divider);
-  background-color: var(--vp-c-bg-soft);
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.arch-server {
-  border-left: 4px solid var(--vp-c-brand-1);
-}
-
-.arch-agent {
-  border-left: 4px solid var(--rc-accent);
-}
-
-.arch-box-name {
-  font-family: var(--vp-font-family-mono);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-}
-
-.arch-box-sub {
-  font-size: 0.85rem;
-  color: var(--vp-c-text-2);
-}
-
-.arch-ports {
-  margin-top: 0.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.port-tag {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.78rem;
-  padding: 0.18rem 0.52rem;
-  border-radius: 6px;
-  background-color: var(--vp-c-bg-elv);
-  border: 1px solid var(--vp-c-divider);
-  color: var(--vp-c-text-1);
-  font-variant-numeric: tabular-nums;
-}
-
-.arch-bridge {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  text-align: center;
-}
-
-.bridge-line {
-  width: 100%;
-  height: 1px;
-  background-color: var(--vp-c-border);
-}
-
-.bridge-label {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--vp-c-text-2);
-  white-space: nowrap;
-}
-
-.stack-grid {
-  margin: 1.25rem 0 0;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.9rem;
-}
-
-.stack-item {
-  padding: 0.75rem 0.85rem;
-  border-top: 2px solid var(--vp-c-divider);
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.stack-name {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-}
-
-.stack-role {
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--vp-c-text-3);
+.toolbox-card:hover .tb-action {
+  color: var(--vp-c-brand-2);
+  text-decoration-color: currentColor;
 }
 
 /* Contribution footer band */
@@ -817,25 +625,8 @@ const activePlayer = computed(
   }
 
   .pathfinder-grid {
-    grid-template-columns: 1fr;
-    gap: 1.15rem;
-  }
-
-  .stage-row {
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
-  }
-
-  .arch-diagram {
-    grid-template-columns: 1fr;
-  }
-
-  .arch-bridge {
-    flex-direction: row;
-  }
-
-  .stack-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
   }
 }
 
@@ -844,8 +635,9 @@ const activePlayer = computed(
     padding: 1.5rem 1.1rem 3rem;
   }
 
-  .stack-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .pathfinder-grid,
+  .toolbox-grid {
+    grid-template-columns: 1fr;
   }
 
   .hp-bar-link {
