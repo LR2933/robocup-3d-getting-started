@@ -55,7 +55,7 @@ const REF_LINKS = [
           <li>Linux 环境选型与装前检查</li>
           <li>Ubuntu 双系统保姆级图文安装</li>
           <li>装完 Ubuntu 后的第一小时</li>
-          <li>Bonus（选学）：认识 Neovim</li>
+          <li>Bonus（选学）：Neovim 与实用终端工具</li>
         </ul>
         <span class="td-meta">约 2–4 小时 · 可等线下集中装机时完成</span>
       </a>

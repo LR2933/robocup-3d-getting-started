@@ -41,9 +41,17 @@ Neovim 把键盘分成了几种模式：
 
 学顺手之后，双手几乎不用离开主键盘区，改代码行云流水。
 
+![Neovim 实机编辑 run_player.py 代码视图，含相对行号、语法高亮与 Git 分支状态栏](../assets/images/nvim/code-view.webp)
+
+<p class="img-caption">实机效果：用 Neovim 打开底层项目的 <code>run_player.py</code>（左下角显示当前处于 NORMAL 普通模式与 Git 分支）</p>
+
 ### 2. 毫秒级启动、内存占用极低
 
 打开大型图形 IDE 动不动要等几秒、吃掉好几个 G 内存；Neovim 在终端里输入 `nvim 文件名` **几乎零延迟秒开**，哪怕你电脑正满载跑着 MuJoCo 仿真或强化学习训练，它也丝般顺滑。
+
+![Neovim 启动仪表盘，显示 50.3ms 加载 25 个插件](../assets/images/nvim/dashboard.webp)
+
+<p class="img-caption">实机效果：Neovim 启动主页，25 个插件仅耗时 50.3ms 加载完成</p>
 
 ### 3. 远程 SSH 连实验室服务器的刚需神器
 
@@ -53,8 +61,21 @@ Neovim 把键盘分成了几种模式：
 
 今天的 Neovim 早就不是上世纪的简陋工具了。配上 **LazyVim** 这类现代开源配置方案，它开箱就拥有：
 - 像 VS Code 一样的彩色语法高亮（Treesitter）与自动代码补全（LSP）；
-- 毫秒级模糊搜文件与全局搜索（Telescope / Snacks）；
-- 内置终端、侧边文件树，甚至直接嵌着 **lazygit**！
+- 侧边文件树（Neo-tree）与毫秒级模糊搜文件；
+- 内置终端浮窗，一键呼出 **lazygit**；
+- 还能装上 **Avante** 这类 AI 插件，直接在侧边栏里选文件提问、辅助读码！
+
+![Neovim 配合 Neo-tree 侧边栏展示 BahiaRT-MujOCo-base 项目目录结构](../assets/images/nvim/file-tree.webp)
+
+<p class="img-caption">侧边文件树（Neo-tree）：直接在终端里浏览 <code>BahiaRT-MujOCo-base</code> 完整目录结构</p>
+
+![在 Neovim 内一键呼出 lazygit 浮窗面板](../assets/images/nvim/lazygit.webp)
+
+<p class="img-caption">内置 lazygit 浮窗：不离开编辑器就能可视化查看提交历史、差异与分支（详见下一页 <a href="./bonus-terminal-tools">实用终端工具</a>）</p>
+
+![Neovim 配合 Avante 插件在侧边栏直接与 AI 对话辅助读码](../assets/images/nvim/avante.webp)
+
+<p class="img-caption">搭配 Avante AI 插件：选中当前 <code>run_player.py</code> 后直接在右侧边栏提问与协作</p>
 
 ## 二、先背会“保命退出三件套”
 
@@ -123,8 +144,9 @@ nvim
 
 在 VS Code 扩展商店里搜索 **`Vim`** 插件并安装，你就能保留 VS Code 全部熟悉的界面和插件，同时白嫖 Neovim 的“连招按键”手感——随时可以一键禁用，毫无心理负担！
 
-::: tip 玩开心了吗？回到主线！
-逛完 Bonus 彩蛋，现在可以继续你的主线进度：
-- 如果还没学轨道 A：[安装与使用 VS Code](../learn/vscode-setup.md)
-- 如果已经学完轨道 A：[跑起第一场机器人足球](../project/quick-start.md)
+::: tip 玩开心了吗？继续逛或回到主线！
+- **想顺手看更多终端效率神器？** 下一页带你认识：[Bonus：实用终端工具（lazygit / yazi / tmux）](./bonus-terminal-tools.md)
+- **回到学习主线**：
+  - 如果还没学轨道 A：[安装与使用 VS Code](../learn/vscode-setup.md)
+  - 如果已经学完轨道 A：[跑起第一场机器人足球](../project/quick-start.md)
 :::
