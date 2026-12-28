@@ -1,6 +1,20 @@
 import { computed, onMounted, readonly, ref, watch } from 'vue'
 
-const STORAGE_KEY = 'rc3d-onboarding-progress-v1'
+const STORAGE_KEY = 'rc3d-onboarding-progress-v2'
+const LEGACY_KEY = 'rc3d-onboarding-progress-v1'
+
+function parseValidMap(raw: string | null, taskIds: readonly string[]): Record<string, boolean> {
+  if (!raw) return {}
+  const parsed = JSON.parse(raw) as unknown
+  if (!parsed || typeof parsed !== 'object') return {}
+  const valid: Record<string, boolean> = {}
+  for (const id of taskIds) {
+    if ((parsed as Record<string, unknown>)[id] === true) {
+      valid[id] = true
+    }
+  }
+  return valid
+}
 
 export function useChecklistProgress(taskIds: readonly string[]) {
   const checkedMap = ref<Record<string, boolean>>({})
@@ -8,17 +22,19 @@ export function useChecklistProgress(taskIds: readonly string[]) {
 
   onMounted(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY)
-      if (raw) {
-        const parsed = JSON.parse(raw) as unknown
-        if (parsed && typeof parsed === 'object') {
-          const valid: Record<string, boolean> = {}
-          for (const id of taskIds) {
-            if ((parsed as Record<string, unknown>)[id] === true) {
-              valid[id] = true
-            }
+      const currentRaw = window.localStorage.getItem(STORAGE_KEY)
+      if (currentRaw) {
+        checkedMap.value = parseValidMap(currentRaw, taskIds)
+      } else {
+        const legacyRaw = window.localStorage.getItem(LEGACY_KEY)
+        if (legacyRaw) {
+          const migrated = parseValidMap(legacyRaw, taskIds)
+          checkedMap.value = migrated
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated))
+          } catch {
+            // 隐私模式或存储配额已满时静默忽略
           }
-          checkedMap.value = valid
         }
       }
     } catch {

@@ -67,7 +67,7 @@
     </div>
 
     <figcaption class="arch-caption">
-      客户端与服务器通过本机 TCP 端口解耦通信：日常改球队策略只需修改右侧的 BahiaRT-MujOCo-base。
+      通俗理解：把 <code>rcssservermj</code> 想象成虚拟球场和裁判，把 <code>BahiaRT-MujOCo-base</code> 想象成场上球员的大脑。日常改球队策略只需要改右侧代码，两者通过本机 TCP 端口解耦通信。
     </figcaption>
   </figure>
 </template>

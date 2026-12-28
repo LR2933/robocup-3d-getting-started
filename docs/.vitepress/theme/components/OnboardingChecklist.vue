@@ -19,35 +19,116 @@ interface ChecklistGroup {
 
 const GROUPS: ChecklistGroup[] = [
   {
-    id: 'prep',
-    title: '前置准备',
+    id: 'start',
+    title: '起步与通识',
+    tasks: [
+      {
+        id: 'start-overview',
+        label: '读完欢迎页与双轨学习地图',
+        hint: '搞清楚先走轨道 A 还是轨道 B，不用盲目死磕装机',
+        link: '/start/overview',
+        linkText: '双轨地图'
+      },
+      {
+        id: 'start-computer',
+        label: '建立电脑通识（系统、后缀名、路径与代码）',
+        hint: 'Windows 开启显示文件扩展名，认识 .py / .sh / .yaml',
+        link: '/start/computer-basics',
+        linkText: '电脑通识'
+      },
+      {
+        id: 'start-ai',
+        label: '了解大模型与 AI Agent，并学会正确提问',
+        hint: '重点了解 DeepSeek Harness、Google Antigravity 与 ChatGPT App',
+        link: '/start/ai-and-agents',
+        linkText: 'AI 与 Agent'
+      }
+    ]
+  },
+  {
+    id: 'track-a',
+    title: '轨道 A · 编程与工具入门（Windows / Ubuntu 通用）',
+    tasks: [
+      {
+        id: 'learn-vscode',
+        label: '安装并熟悉 VS Code 与必装插件',
+        hint: '汉化、Python 插件、内置终端与全局搜索',
+        link: '/learn/vscode-setup',
+        linkText: 'VS Code 教程'
+      },
+      {
+        id: 'learn-python',
+        label: '学完站内 Python 三课（变量 → 控制流 → 函数与 OOP）',
+        hint: '完成每课的足球主题动手小练习',
+        link: '/learn/python-1-basics',
+        linkText: 'Python 第一课'
+      },
+      {
+        id: 'learn-terminal',
+        label: '掌握终端常用命令与安全练习',
+        hint: '学会 pwd / ls / cd / grep / chmod，牢记 rm 安全红线',
+        link: '/learn/terminal-basics',
+        linkText: '终端入门'
+      },
+      {
+        id: 'prep-git',
+        label: '学会 Git 本地存档，并配置 SSH 连接 GitHub',
+        hint: '掌握 status / add / commit / restore 与首次推送',
+        link: '/learn/git-basics',
+        linkText: 'Git 入门'
+      }
+    ]
+  },
+  {
+    id: 'track-b',
+    title: '轨道 B · Ubuntu 环境搭建',
     tasks: [
       {
         id: 'prep-linux',
         label: '搭建 Linux 系统环境（推荐双系统）',
-        hint: '双系统 > WSL2 > 虚拟机',
+        hint: '可跟随教程自学，也可等实验室线下集中装机',
         link: '/environment/ubuntu-dual-boot',
         linkText: '双系统教程'
       },
       {
-        id: 'prep-git',
-        label: '配置 SSH 连接 GitHub 并推送个人仓库',
-        hint: '使用 Ed25519 密钥完成认证与首次推送',
-        link: '/basics/git-github',
-        linkText: 'Git 教程'
+        id: 'env-post-install',
+        label: '完成装完 Ubuntu 后的第一小时配置',
+        hint: '修 8 小时时差、装 git / curl / 输入法 / 显卡驱动 / VS Code',
+        link: '/environment/ubuntu-post-install',
+        linkText: '装后配置'
       },
       {
+        id: 'env-neovim-bonus',
+        label: '[选学 Bonus] 体验 Neovim 的模式编辑与 Tutor',
+        hint: '纯兴趣拓展，不影响主线学习',
+        link: '/environment/bonus-neovim',
+        linkText: '认识 Neovim'
+      }
+    ]
+  },
+  {
+    id: 'converge',
+    title: '双轨汇合 · 启动与热身',
+    tasks: [
+      {
         id: 'prep-run',
-        label: '跑通 rcssservermj 与底层代码',
+        label: '跑通 rcssservermj 与 BahiaRT-MujOCo-base',
         hint: 'MuJoCo 窗口中看到 BeforeKickOff 与球员上场',
         link: '/project/quick-start',
         linkText: '快速启动'
+      },
+      {
+        id: 'proj-first-change',
+        label: '完成“5 分钟第一次改代码”热身闭环',
+        hint: '改一处可见内容 → 重跑验证 → git diff 与 git restore 还原',
+        link: '/project/first-code-change',
+        linkText: '热身实战'
       }
     ]
   },
   {
     id: 'project',
-    title: '一、底层代码改造练习（建议分步存档）',
+    title: '核心实战任务（底层代码改造 1.1–1.5）',
     tasks: [
       {
         id: 'task-1-1',
@@ -79,29 +160,16 @@ const GROUPS: ChecklistGroup[] = [
     ]
   },
   {
-    id: 'basics',
-    title: '二、基础巩固',
-    tasks: [
-      {
-        id: 'basics-oop',
-        label: '补齐 Python / OOP 并完成本地自测练习',
-        hint: 'CS61A Lab06（Q1–Q3）与 Ants（至 Problem 12）',
-        link: '/tasks/oop-homework',
-        linkText: 'OOP 练习'
-      },
-      {
-        id: 'basics-shell-git',
-        label: '熟练使用终端 Shell 与 Git 日常操作',
-        hint: '掌握常用命令、lazygit 与清晰的存档说明',
-        link: '/basics/linux-shell',
-        linkText: 'Shell 入门'
-      }
-    ]
-  },
-  {
     id: 'advanced',
-    title: '三 / 四、进阶探索（选做）',
+    title: '进阶选修',
     tasks: [
+      {
+        id: 'adv-cs61a',
+        label: '选修 CS61A Lab06（Q1–Q3）与 Ants（至 Problem 12）',
+        hint: '使用 python3 ok --local 离线自测巩固 OOP',
+        link: '/reference/advanced-resources',
+        linkText: '进阶资源'
+      },
       {
         id: 'adv-rl',
         label: '入门强化学习与 MuJoCo 仿真训练',
@@ -205,7 +273,7 @@ function groupDoneCount(group: ChecklistGroup): number {
     </div>
 
     <div class="checklist-footer">
-      <span class="storage-note">进度仅存储在本地浏览器（localStorage），更换设备不会同步。</span>
+      <span class="storage-note">进度仅存储在本地浏览器（localStorage，已兼容旧版进度自动迁移），更换设备不会同步。</span>
       <div class="reset-controls">
         <template v-if="confirmingReset">
           <span class="confirm-prompt">确定清空所有勾选？</span>
@@ -319,6 +387,7 @@ function groupDoneCount(group: ChecklistGroup): number {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   margin-bottom: 0.55rem;
 }
 
@@ -333,6 +402,7 @@ function groupDoneCount(group: ChecklistGroup): number {
   font-size: 0.8rem;
   color: var(--vp-c-text-3);
   font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
 }
 
 .task-list {

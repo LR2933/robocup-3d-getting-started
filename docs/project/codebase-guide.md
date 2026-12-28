@@ -1,17 +1,19 @@
 ---
 title: 底层代码架构与读码指南
-description: 理解 BahiaRT-MujOCo-base 的核心文件职责、感知决策闭环与球场坐标系（含交互式 7v7 球场坐标探索器）
-stage: 阶段三 · 项目实战
+description: 理解 BahiaRT-MujOCo-base 的核心文件职责、VS Code 读码技巧、感知决策闭环与球场坐标系（含交互式 7v7 球场坐标探索器）
+stage: 双轨汇合 · 仿真实战
+platform: 仅 Ubuntu
 duration: 20 分钟
 level: 入门必读
+goal: 能用 VS Code 顺藤摸瓜读懂底层代码骨架，并掌握球场 (x, y) 坐标系约定
 prerequisites:
-  - text: 快速启动仿真与底层代码
-    link: /project/quick-start
+  - text: 热身：5 分钟完成第一次改代码
+    link: /project/first-code-change
 ---
 
 # 底层代码架构与读码指南
 
-跑通仿真后，下一步不是急着复制粘贴改代码，而是先看清 `BahiaRT-MujOCo-base` 的骨架。本页帮你梳理已验证的核心文件位置、读码顺序，以及做球场与站位任务必备的坐标系概念。
+跑通仿真、热身改过一次代码后，下一步不是盲目复制粘贴，而是先看清 `BahiaRT-MujOCo-base` 的骨架。本页帮你梳理核心文件位置、VS Code 读码技巧，以及做球场与站位任务必备的坐标系概念。
 
 ## 一次仿真周期里发生了什么？
 
@@ -19,34 +21,42 @@ prerequisites:
 
 <AgentLoopDiagram />
 
+## 用 VS Code 顺藤摸瓜读代码的 3 个技巧
+
+面对几十个陌生的代码文件，记住这 3 个动作比从头到尾硬啃快十倍：
+
+1. **只看左侧目录树找入口**：先打开 `start.sh`、`run_player.py`，别一上来扎进深层子目录。
+2. **善用全局搜索（<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>）**：想知道某个参数（例如球场名、队名、`play_mode`）在哪些文件里用过，直接搜关键词，所有出现位置一次列齐。
+3. **按住 <kbd>Ctrl</kbd> 点击函数名或类名**：VS Code 会直接跳到它“定义的地方”，读完按 <kbd>Alt</kbd> + <kbd>←</kbd> 就能跳回刚才那一行（也可以结合 DeepSeek Harness 或 Google Antigravity 帮你逐行解释陌生代码）。
+
 ## 核心目录与文件导览
 
 以下是后续任务中最常接触到的目录与文件（基于 `BahiaRT-MujOCo-base` 仓库结构）：
 
-| 路径 | 职责说明 | 对应任务 |
+| 路径 | 通俗职责说明 | 对应任务 |
 | --- | --- | --- |
-| `start.sh` / `start3v3.sh` | 一键启动多名球员进程的 Shell 脚本，参考它编写 `start_7v7.sh` | 任务 1.1 |
-| `kill.sh` | 一键清理运行中的球员进程 | 日常调试 |
-| `build_binary.sh` | 将球队代码构建为比赛用二进制文件（前期暂无需修改） | 赛前阶段 |
+| `start.sh` / `start3v3.sh` | 一键启动多名球员的脚本，参考它写 `start_7v7.sh` | 任务 1.1 |
+| `kill.sh` | 一键关闭所有正在跑的球员进程 | 日常调试 |
+| `build_binary.sh` | 把球队打包成比赛用程序（入门阶段暂时不用管） | 赛前阶段 |
 | `pyproject.toml` / `uv.lock` | `uv` 依赖清单与版本锁文件 | 环境管理 |
-| `run_player.py` | 单个球员进程的入口脚本，接收启动脚本传入的参数 | 任务 1.2 |
-| `mujococodebase/server.py` | 处理与 `rcssservermj` 的 TCP 连接与数据收发 | 排错/通信 |
-| `mujococodebase/world/field.py` | 定义球场尺寸、边界、球门等几何参数 | 任务 1.2 |
-| `world.py` | 世界模型汇总，按传入球场名初始化对应球场并维护状态 | 任务 1.2 |
-| `decision_maker.py` | 球员决策入口，含初始站位、守门员与比赛状态行为 | 任务 1.3–1.5 |
+| `run_player.py` | 单个球员进程的“大门”，接收启动脚本传来的参数 | 任务 1.2 |
+| `mujococodebase/server.py` | 负责和 `rcssservermj` 收发网络消息 | 排错/通信 |
+| `mujococodebase/world/field.py` | 存放球场长宽、边界、球门位置等尺寸参数 | 任务 1.2 |
+| `world.py` | 世界模型汇总：按球场名加载对应球场并记录场上信息 | 任务 1.2 |
+| `decision_maker.py` | 球员“大脑”：初始站位、守门员防守与比赛状态逻辑 | 任务 1.3–1.5 |
 | `.../get_up/get_up_back.yaml` | `skills/keyframe/get_up/` 下仰面跌倒起身的关节关键帧表 | 自选方向 |
 
 ## 推荐的 4 步读码顺序
 
-与其从头到尾盲翻文件夹，不如顺着“程序怎么启动”这条线往下追：
+顺着“程序怎么启动”这条线往下追，思路最清晰：
 
-1. **看 `start.sh`**：它到底启动了几个进程？传给了 `run_player.py` 哪些命令行参数（比如队名、球号、球场名）？它怎么在退出时清理进程？
-2. **看 `run_player.py`**：这些命令行参数是怎么被解析的？它创建了哪些核心对象，主循环在哪里？
-3. **看 `mujococodebase/world/field.py` 和 `world.py`**：球场名字是如何一步步传到 `world` 里并选中对应球场配置的？
-4. **看 `decision_maker.py`**：球员在不同比赛状态（例如 `BeforeKickOff`、敌方开球、正常比赛）下分别走了哪段分支？守门员（1 号）和普通球员在代码里是怎么区分的？
+1. **看 `start.sh`**：它启动了几个球员进程？传给了 `run_player.py` 哪些参数（比如队名、球号、球场名）？
+2. **看 `run_player.py`**：这些参数是怎么被接住的？它创建了哪些核心对象，主循环（`while`）在哪里？
+3. **看 `mujococodebase/world/field.py` 和 `world.py`**：球场名字是怎么一步步传到 `world` 里并选中对应球场配置的？
+4. **看 `decision_maker.py`**：球员在不同比赛状态（例如 `BeforeKickOff`、敌方开球、正常比赛）下分别走了哪段 `if/elif` 分支？守门员（1 号）和普通球员是怎么区分的？
 
-::: tip 善用终端搜索
-想快速定位某个变量或函数在哪些文件里用过，在仓库根目录直接跑：
+::: tip 终端里也能秒搜代码
+除了 VS Code 全局搜索，在仓库根目录直接跑这条命令也很顺手：
 
 ```bash
 grep -rn "关键字" mujococodebase/ run_player.py
@@ -68,5 +78,5 @@ grep -rn "关键字" mujococodebase/ run_player.py
 :::
 
 ::: tip 下一步
-看完代码结构后，就可以打开 [3D 仿真实战任务](../tasks/task-list.md) 开始动手改造了。
+看完代码骨架后，就可以打开 [3D 仿真实战任务清单](./task-list.md) 开始真正的球队改造啦！
 :::
