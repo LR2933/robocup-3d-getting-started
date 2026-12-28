@@ -150,11 +150,16 @@ pnpm dsh web
 
 #### 安装方式
 
-- **Windows / macOS**：前往官方下载页 <https://chatgpt.com/download> 下载安装包。Windows 用户也可以直接在微软商店搜索 **ChatGPT** 安装，或在终端运行：
+- **全平台官方下载（Windows / macOS / Ubuntu）**：前往官方下载页 <https://chatgpt.com/download> 下载对应系统安装包。
+- **Ubuntu 安装**：在官网下载 Linux **`.deb`** 安装包后，双击用软件中心安装，或在下载目录执行：
+  ```bash
+  sudo apt install ./chatgpt-*.deb
+  ```
+  （若文件名不同，输入 `sudo apt install ./` 后按 <kbd>Tab</kbd> 自动补全即可。）装完在应用菜单打开 **ChatGPT** 登录账号，就能直接同时使用 Chat、Work 模式与 Codex。
+- **Windows 快捷安装**：除官网安装包外，也可以在微软商店搜索 **ChatGPT** 安装，或在终端运行：
   ```powershell
   winget install --id 9PLM9XGG6VKS -s msstore
   ```
-- **Ubuntu 用户补充**：ChatGPT 桌面 App 目前主要面向 Windows 与 macOS。如果在 Ubuntu 环境里想使用同款 Codex，可以直接安装终端版 **Codex CLI**（见下表）。
 
 ---
 
@@ -167,7 +172,7 @@ pnpm dsh web
 | **VS Code + Cline** | 编辑器侧边栏插件 | 开源免费，在 VS Code 扩展商店搜 `Cline` 安装即可，可自由填入 DeepSeek / Qwen 等 API Key。 |
 | **VS Code + GitHub Copilot** | 编辑器补全与对话 | 大学生可用学校教育邮箱申请 GitHub Student Pack 免费体验。 |
 | **OpenCode** | 开源终端 CLI | 多模型切换极其灵活，Linux/macOS 执行：`curl -fsSL https://opencode.ai/v2/install \| bash` |
-| **Codex CLI** | OpenAI 官方终端 CLI | 适合在 Ubuntu 终端里配合 GPT 使用，执行：`npm install -g @openai/codex`（或官方脚本 `curl -fsSL https://chatgpt.com/codex/install.sh \| sh`） |
+| **Codex CLI** | OpenAI 官方终端 CLI | 适合习惯纯终端工作的同学配合 GPT 使用，执行：`npm install -g @openai/codex`（或官方脚本 `curl -fsSL https://chatgpt.com/codex/install.sh \| sh`） |
 
 ## 五、新手使用 Agent 的 3 条安全红线
 
