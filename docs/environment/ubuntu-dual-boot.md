@@ -1,23 +1,26 @@
 ---
 title: Ubuntu 双系统安装教程
-description: 在 Windows 电脑上通过 U 盘安装 Ubuntu 24.04.4 LTS 双系统的完整图文步骤与装后配置
-stage: 阶段一 · 环境搭建
+description: 在 Windows 电脑上通过 U 盘安装 Ubuntu 24.04.4 LTS 双系统的完整图文步骤（保留全套截图核对）
+stage: 轨道 B · Ubuntu 环境搭建
+platform: Windows → Ubuntu
 duration: 60–90 分钟
-level: 零基础
+level: 零基础（按图操作）
+goal: 安全地在 Windows 旁装好 Ubuntu 24.04.4 LTS 并第一次进入桌面
 prerequisites:
-  - text: Linux 环境选型
+  - text: Linux 环境选型与装前准备
     link: /environment/linux-overview
 ---
 
 # Ubuntu 双系统安装教程
 
-本教程介绍如何在 Windows 电脑上通过 U 盘安装 **Ubuntu 24.04.4 LTS** 双系统，包含镜像制作、磁盘压缩、BIOS 设置、安装向导逐屏核对以及装后常用配置。
+本教程介绍如何在 Windows 电脑上通过 U 盘安装 **Ubuntu 24.04.4 LTS** 双系统，包含镜像制作、磁盘压缩、BIOS 设置和安装向导逐屏核对。
 
 ::: danger 操作前必读
 本教程涉及 **U 盘格式化** 和 **硬盘分区调整**。开始前请确认：
 1. 电脑和 U 盘里的重要文件已经备份。
 2. 笔记本全程插上电源，避免中途断电。
 3. **检查 Windows BitLocker / 设备加密**：按 <kbd>Win</kbd>+<kbd>S</kbd> 搜索“设备加密”或“BitLocker”。如果处于开启状态，建议先**关闭解密**，或确认自己能查到 48 位恢复密钥（部分品牌机出厂默认开启）。
+4. **任何一步画面和截图对不上，就停下来拍照发群里问学长，千万不要盲目点“继续/格式化”！**
 :::
 
 ## 一、制作启动盘
@@ -44,7 +47,7 @@ prerequisites:
 
 - **设备**：选中你的 U 盘（别选错成移动硬盘）。
 - **引导类型选择**：点击**选择**按钮，选中刚下载的 `ubuntu-24.04.4-desktop-amd64.iso`。
-- **分区方案**：选择 **GPT**。
+- **分区方案**：选择 **GPT**（你可以理解为现代电脑标准的硬盘目录格式）。
 
 其余选项保持默认，点击**开始**。
 
@@ -96,7 +99,7 @@ prerequisites:
 示例里 C 盘虽然有 192 GB 可用，但可压缩空间只有 47461 MB，这是因为磁盘中间存在 Windows 不可移动的系统文件（如分页文件、休眠文件）。完成下一步“关闭休眠功能”后通常能释放一部分；若仍不够，可使用“傲梅分区助手”等第三方工具无损调整分区（调整前务必备份数据）。
 :::
 
-点击 **压缩** 后，磁盘管理底部会出现一块**黑色**的“未分配”区域（示例中为 46.35 GB）。**不要给它新建简单卷**，保持“未分配”状态留给 Ubuntu 安装程序使用即可。
+点击 **压缩** 后，磁盘管理底部会出现一块**黑色**的“未分配”区域（示例中为 46.35 GB）。你可以把它想象成“特意划出来的一块空地”——**不要给它新建简单卷**，保持“未分配”状态留给 Ubuntu 安装程序使用即可。
 
 ![压缩后出现黑色未分配空间](../assets/images/ubuntu-install/disk-8.webp)
 
@@ -121,6 +124,8 @@ powercfg /h off
 ![执行 powercfg /h off 关闭休眠功能](../assets/images/ubuntu-install/cmd-10.webp)
 
 ### 3.2 进入 BIOS 关闭安全启动（Secure Boot）
+
+**BIOS** 是电脑开机最先醒来的底层设置界面；**Secure Boot（安全启动）** 是一把出厂门禁锁，装 Ubuntu 前需要暂时关掉它。
 
 不同品牌电脑进入 BIOS 的快捷键见 [Linux 环境选型 · 快捷键参考](./linux-overview.md#常见品牌笔记本快捷键参考)。以下以联想拯救者 R9000P 为例：
 
@@ -178,32 +183,6 @@ powercfg /h off
 
 <p class="img-caption">步骤 4：核对分区信息（/boot/efi 与 ext4 /）无误后再点击“安装”</p>
 
-## 五、安装完成后的 4 项实用配置
-
-第一次成功进入 Ubuntu 桌面后，建议顺手做完这四件事：
-
-### 5.1 修复双系统 8 小时时间差
-
-Windows 默认把主板硬件时钟当作本地时间，Ubuntu 默认当作 UTC 时间，会导致切回 Windows 后时钟快或慢 8 小时。在 Ubuntu 终端（<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>）执行：
-
-```bash
-sudo timedatectl set-local-rtc 1 --adjust-system-clock
-```
-
-### 5.2 更新软件包索引
-
-```bash
-sudo apt update && sudo apt upgrade -y
-```
-
-### 5.3 配置中文输入法
-
-打开 **设置 → 系统 → 区域与语言**，点击 **管理已安装的语言** 补全中文语言包；在 **键盘 → 输入源** 中添加 **中文（智能拼音）**，注销重新登录后即可使用。
-
-### 5.4 检查显卡驱动
-
-如果电脑带 NVIDIA 独立显卡，可以在应用菜单打开 **软件和更新 → 附加驱动**，选中推荐的专有驱动并应用，重启后生效。若此前在 BIOS 里切到了混合模式，装好驱动后也可以按需切回独显模式测试。
-
 ::: tip 下一步
-恭喜你拥有了原生性能的 Ubuntu 开发环境！接下来可以先去学习 [Linux 与 Shell 入门](../basics/linux-shell.md)，也可以直接前往 [快速启动仿真与底层代码](../project/quick-start.md) 体验跑起机器人。
+恭喜你成功进入 Ubuntu 桌面！接下来花一点时间把必备基础配置一次做齐：[装完 Ubuntu 后的第一小时](./ubuntu-post-install.md)。
 :::
