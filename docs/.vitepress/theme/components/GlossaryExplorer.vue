@@ -184,11 +184,11 @@ const TERMS: GlossaryTerm[] = [
   },
   {
     id: 'venv-uv',
-    term: '虚拟环境 / uv / pipx',
-    english: 'Virtual Environment',
+    term: '虚拟环境与 uv',
+    english: 'Virtual Environment (.venv) & uv',
     category: 'programming',
-    aliases: 'uv sync pipx ensurepath 依赖包',
-    plain: '虚拟环境给每个项目划一个独立文件夹装 Python 依赖包，互不冲突。uv 负责管项目依赖，pipx 负责装独立命令行工具。',
+    aliases: 'uv sync uv run uv tool install 依赖包 沙盒',
+    plain: '虚拟环境给每个项目划一个独立的 .venv 文件夹装 Python 依赖包，避免不同项目版本冲突。uv 是实验室统一推荐的高速管理工具，一站式负责 uv sync、uv run 与 uv tool install。',
     analogy: '给不同课程准备各自独立的书包，避免把数学笔记和实验器材混成一团。',
     link: '/project/quick-start',
     linkText: '跑起第一场机器人足球'
@@ -271,6 +271,17 @@ const TERMS: GlossaryTerm[] = [
     analogy: '普通编辑器一直都在打字；Neovim 给键盘加了一套像打游戏一样的快捷连招系统。',
     link: '/environment/bonus-neovim',
     linkText: 'Bonus：认识 Neovim'
+  },
+  {
+    id: 'terminal-tools',
+    term: '终端效率工具',
+    english: 'lazygit / yazi / tmux',
+    category: 'tools',
+    aliases: '分屏 后台运行 文件管理器 可视化Git Bonus',
+    plain: '终端三件套：lazygit 可视化操作 Git，yazi 在终端里三栏浏览与预览文件，tmux 负责终端分屏和断网后继续后台跑训练。',
+    analogy: '分别相当于终端里的 Git 仪表盘、极速资源管理器，以及不怕断电的云端多开桌面。',
+    link: '/environment/bonus-terminal-tools',
+    linkText: 'Bonus：实用终端工具'
   },
 
   // AI 与 3D 仿真

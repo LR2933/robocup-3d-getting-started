@@ -1,6 +1,6 @@
 ---
 title: 常见问题与排错手册
-description: 汇总零基础常见报错、Ubuntu 双系统、GitHub SSH、pipx/uv/Node.js 环境、端口占用与 MuJoCo 渲染等高频排查方案
+description: 汇总零基础常见报错、Ubuntu 双系统、GitHub SSH、uv/Node.js 环境、端口占用与 MuJoCo 渲染等高频排查方案
 stage: 工具与进阶
 platform: 随时查阅
 duration: 按需查阅
@@ -75,11 +75,13 @@ Host github.com
 
 然后重新运行 `ssh -T git@github.com` 验证。
 
-### 12. `uv sync` 下载依赖极慢或超时
+### 12. `uv sync` 或 `uv tool install` 下载依赖极慢或超时
 临时切到国内 PyPI 镜像源重试：
 
 ```bash
 UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple uv sync
+# 安装仿真服务器同理：
+UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple uv tool install rcsssmj
 ```
 
 ### 13. Git 推送时提示 `Permission denied (publickey)`
@@ -95,7 +97,7 @@ UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple uv sync
 刚装完工具，当前终端的 `PATH` 环境变量还没刷新。依次检查：
 
 - 先**完全关闭并重新打开一个终端**再试。
-- 若 `pipx` 装的命令仍找不到，执行一次 `pipx ensurepath` 并重开终端。
+- 若 `uv tool install` 装的 `rcssservermj` 找不到，执行一次 `uv tool update-shell` 并重开终端。
 - 若 `uv` 仍找不到，执行 `source $HOME/.local/bin/env`（或检查 `~/.bashrc` 中是否包含 `~/.local/bin`）。
 
 ### 15. 启动服务器提示端口 `60000` / `60001` 已被占用

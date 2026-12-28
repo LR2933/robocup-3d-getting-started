@@ -1,6 +1,6 @@
 ---
 title: 跑起第一场机器人足球
-description: 在 Ubuntu 上安装 pipx 与 uv，部署 rcssservermj 仿真服务器，拉取并运行 BahiaRT-MujOCo-base 底层代码
+description: 深入理解 Python 虚拟环境与 uv，使用 uv tool 安装 rcssservermj 仿真服务器，拉取并运行 BahiaRT-MujOCo-base 底层代码
 stage: 双轨汇合 · 仿真实战
 platform: 仅 Ubuntu
 duration: 30 分钟
@@ -41,36 +41,36 @@ sudo apt upgrade -y
 
 > 预期效果：终端滚过一堆进度条后回到命令行提示符，没有红字报错。
 
-## 2. 安装 `pipx` 和 `uv`
+## 2. 重点认识：虚拟环境与 `uv`
 
-我们需要两个很方便的 Python 小工具：
-- **`pipx`**：用来安装独立的命令行软件（这里用来装仿真服务器）；
-- **`uv`**：用来给项目自动搭“独立沙盒”（虚拟环境）并飞快下载它需要的依赖包。
+跑 Python 项目之前，先花 3 分钟彻底弄懂 **虚拟环境** 和 **`uv`** —— 学会它们，以后无论做课程作业还是跑实验室项目，再也不用被“装包冲突”“版本打架”折磨。
 
-### 安装 `pipx`
+### 2.1 为什么写 Python 项目必须用“虚拟环境”？
 
-```bash
-sudo apt install pipx
-pipx ensurepath
-```
+想象一下：你电脑里同时在做两个项目——
+- 课程作业需要 **NumPy 1.x**；
+- RoboCup 3D 底层代码需要 **NumPy 2.x**。
 
-执行完 `pipx ensurepath` 后**把终端关掉再重新打开一个新的**（刷新 `PATH` 环境变量），然后验证：
+如果把所有依赖包都一股脑装进系统自带的“全局 Python”里，装完新的就把旧的顶掉了，**两个项目至少得崩一个！**
 
-```bash
-pipx --version
-```
+**虚拟环境（Virtual Environment）** 就是给每个项目单独建一个“**独立沙盒文件夹**”（本项目里叫 `.venv`）：
+- 项目 A 装什么版本都待在 A 自己的 `.venv` 里，互不打架；
+- 哪天不想玩这个项目了，直接删掉文件夹就彻底干干净净，绝不污染系统！
 
-> 正常会打印出一串版本号，如 `1.4.3`（不同系统版本可能略有差异）。
+### 2.2 为什么实验室统一推荐 `uv`？
 
-![使用 pipx --version 验证安装是否成功](../assets/images/guide/pipx.webp)
+以前用 Python，新手得分别学 `venv`（建沙盒）、`pip`（装依赖）、`pyenv`（管 Python 版本）、`pipx`（装命令行工具）四套工具。
 
-<p class="img-caption">pipx --version 可以用来验证是否安装成功（uv 同理）</p>
+现在我们统一只用 **`uv`** —— 它由 Rust 编写，安装依赖比传统 `pip` **快 10–100 倍**，而且**一个工具全包办**：
 
-### 安装 `uv`
+| `uv` 核心命令 | 它干什么用？ | 本项目哪里会用到？ |
+| --- | --- | --- |
+| `uv sync` | 读取 `pyproject.toml` 和 `uv.lock`，自动建好 `.venv` 并把全部依赖精准装齐 | 进入 `BahiaRT-MujOCo-base` 首次配置 |
+| `uv run <命令>` | 自动借用当前项目的 `.venv` 来运行代码，不用每次手动敲激活命令 | `uv run ./start.sh` 启动球队 |
+| `uv tool install <包名>` | 把独立的命令行软件装进专属隔离环境，同时让你在任何目录都能直接运行它 | `uv tool install rcsssmj` 安装仿真服务器 |
+| `uv python install` | 电脑缺少合适的 Python 版本时自动下载管理 | 跨项目切换不同 Python 版本 |
 
-::: info 什么是虚拟环境？
-你可以把虚拟环境理解成一个独立的“沙盒”文件夹。它让不同项目各自安装自己需要的 Python 版本和依赖包，互不打架。
-:::
+### 2.3 安装并验证 `uv`
 
 使用官方脚本安装 `uv`：
 
@@ -78,7 +78,7 @@ pipx --version
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-安装完成后同样**关掉并重开一个终端**，输入：
+安装完成后**把终端关掉再重新打开一个新的**（刷新 `PATH` 环境变量），输入以下命令验证：
 
 ```bash
 uv --version
@@ -87,22 +87,23 @@ uv --version
 > 正常会打印类似 `uv 0.x.x` 的版本号。如果提示 `command not found`，先重开终端再试，或查 [常见问题与排错手册](../reference/troubleshooting.md)。
 
 ::: tip 下载依赖缓慢？
-如果后面运行 `uv sync` 时下载速度很慢，可以临时指定国内清华镜像源加速：
+如果后面运行 `uv tool install` 或 `uv sync` 时下载速度很慢，可以在命令前临时加上清华镜像源加速：
 
 ```bash
+UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple uv tool install rcsssmj
 UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple uv sync
 ```
 :::
 
 ## 3. 安装并启动仿真服务器（终端 1）
 
-使用 `pipx` 安装仿真服务器：
+直接使用 `uv tool` 安装仿真服务器（`uv` 会自动把它隔离装好并暴露 `rcssservermj` 命令）：
 
 ```bash
-pipx install rcsssmj
+uv tool install rcsssmj
 ```
 
-> 预期效果：最后显示 `done! ✨ 🌟 ✨` 并提示已安装 `rcssservermj` 命令。
+> 预期效果：终端显示安装完成并提示已提供 `rcssservermj` 命令（如果提示找不到 `rcssservermj`，执行一次 `uv tool update-shell` 并重开终端）。
 
 **重新打开一个终端**（我们叫它 **终端 1**），启动服务器：
 
