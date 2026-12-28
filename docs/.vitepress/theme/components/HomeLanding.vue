@@ -197,8 +197,15 @@ const activePlayer = computed(
       </div>
     </section>
 
-    <!-- 协作收尾 -->
+    <!-- 编写说明与协作收尾 -->
     <section class="contrib-section" aria-labelledby="contrib-title">
+      <div class="ai-notice" role="note" aria-label="编写说明">
+        <strong class="ai-notice-title">编写说明</strong>
+        <p class="ai-notice-text">
+          本教程在编写过程中大量使用了 AI 辅助生成，可能存在疏漏或与最新版本有出入的地方。遇到任何不确定的内容，欢迎随时在实验室群里提问，或直接私信学长确认。
+        </p>
+      </div>
+
       <div class="contrib-body">
         <div>
           <h2 id="contrib-title" class="contrib-title">发现哪里没看懂，或有更好的踩坑经验？</h2>
@@ -585,6 +592,31 @@ const activePlayer = computed(
   margin-top: 3.75rem;
   padding-top: 2rem;
   border-top: 1px solid var(--vp-c-divider);
+}
+
+.ai-notice {
+  margin-bottom: 1.5rem;
+  padding: 0.9rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-left: 4px solid var(--vp-custom-block-warning-border);
+  background-color: var(--vp-custom-block-warning-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.ai-notice-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--vp-custom-block-warning-text);
+}
+
+.ai-notice-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--vp-c-text-1);
 }
 
 .contrib-body {

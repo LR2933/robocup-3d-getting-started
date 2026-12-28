@@ -5,6 +5,9 @@
 - **在线文档**：<https://lr2933.github.io/robocup-3d-getting-started/>
 - **仓库地址**：<https://github.com/LR2933/robocup-3d-getting-started>
 
+> [!NOTE]
+> **编写说明**：本教程在编写过程中大量使用了 AI 辅助生成，可能存在疏漏或随软件版本更新产生的差异。有不确定的内容欢迎在实验室群里提问、私信学长确认，也欢迎提交 PR 一起勘误完善。
+
 ## 内容结构（5 大板块 · 21 篇文档）
 
 ```text
