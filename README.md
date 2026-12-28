@@ -1,33 +1,43 @@
 # RoboCup 3D 仿真入门指南
 
-安徽理工大学 RoboCup 实验室 3D 仿真组入门教程、环境搭建、底层架构导读与任务文档仓库，基于 **VitePress** 构建并通过 **GitHub Pages** 自动部署。
+安徽理工大学 RoboCup 实验室 3D 仿真组**零基础友好型**入门教程、双轨学习路线、AI 工具与 Agent 引导、底层架构导读与任务文档仓库，基于 **VitePress** 构建并通过 **GitHub Pages** 自动部署。
 
 - **在线文档**：<https://lr2933.github.io/robocup-3d-getting-started/>
 - **仓库地址**：<https://github.com/LR2933/robocup-3d-getting-started>
 
-## 内容结构
+## 内容结构（5 大板块 · 21 篇文档）
 
 ```text
 docs/
-├── guide/
-│   └── overview.md              # 导学：认识 RoboCup 3D 与四阶段学习路线
-├── environment/
-│   ├── linux-overview.md        # Linux 环境选型与装机前检查
-│   └── ubuntu-dual-boot.md      # Ubuntu 24.04 双系统图文安装教程
-├── basics/
-│   ├── linux-shell.md           # Linux 与 Shell 入门
-│   ├── git-github.md            # Git 与 GitHub 协作（SSH / lazygit）
-│   └── python-oop.md            # Python 与面向对象编程（CS61A）
-├── project/
-│   ├── quick-start.md           # 快速启动仿真与底层代码
-│   ├── codebase-guide.md        # 底层代码架构与读码指南（含交互式球场坐标图）
-│   └── troubleshooting.md       # 常见问题与排错手册
-├── tasks/
-│   ├── task-list.md             # 3D 仿真实战任务（含本地自测与进度追踪）
-│   └── oop-homework.md          # OOP 专项练习：CS61A（Lab06 & Ants 本地自测）
-├── public/                      # 徽标、favicon 与 robots.txt
-├── assets/images/               # 教程 WebP 截图资源
-└── .vitepress/                  # VitePress 配置、定制主题与交互 Vue 组件
+├── start/                        # 起步导读（无需装环境）
+│   ├── overview.md               # 欢迎加入与双轨学习地图
+│   ├── computer-basics.md        # 零基础电脑通识
+│   ├── ai-and-agents.md          # 认识大模型与 AI Agent（DeepSeek Harness / Antigravity）
+│   └── ai-and-asking.md          # 如何正确用 AI 学习与提问
+├── learn/                        # 轨道 A · 编程与工具入门（Windows / Ubuntu 通用）
+│   ├── vscode-setup.md           # 安装与使用 VS Code
+│   ├── python-1-basics.md        # Python（一）第一行代码与变量
+│   ├── python-2-control.md       # Python（二）判断、循环与列表字典
+│   ├── python-3-functions-oop.md # Python（三）函数、类与面向对象
+│   ├── terminal-basics.md        # 命令行（终端）零基础入门（含命令拆解器）
+│   └── git-basics.md             # Git 与 GitHub 零基础入门
+├── environment/                  # 轨道 B · Ubuntu 环境搭建
+│   ├── linux-overview.md         # Linux 环境选型与装前准备
+│   ├── ubuntu-dual-boot.md       # Ubuntu 双系统图文安装教程
+│   ├── ubuntu-post-install.md    # 装完 Ubuntu 后的第一小时
+│   └── bonus-neovim.md           # Bonus（选学）：认识 Neovim
+├── project/                      # 双轨汇合 · 仿真实战
+│   ├── quick-start.md            # 跑起第一场机器人足球
+│   ├── first-code-change.md      # 热身：5 分钟完成第一次改代码
+│   ├── codebase-guide.md         # 底层代码架构与读码指南（含交互式球场坐标图）
+│   └── task-list.md              # 3D 仿真实战任务清单（含双轨进度追踪）
+├── reference/                    # 工具与进阶
+│   ├── glossary.md               # 零基础术语白话词典（实时搜索 + 分类筛选）
+│   ├── troubleshooting.md        # 常见问题与排错手册
+│   └── advanced-resources.md     # 进阶选修：CS61A 与强化学习
+├── public/                       # 徽标、favicon 与 robots.txt
+├── assets/images/                # 教程 WebP 截图资源
+└── .vitepress/                   # VitePress 配置、定制主题与交互 Vue 组件
 ```
 
 ## 本地预览
