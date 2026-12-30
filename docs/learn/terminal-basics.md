@@ -102,7 +102,7 @@ Linux 终端里的 `rm` 删除文件**不会进回收站，删了基本找不回
 ```bash
 grep -rn "field" mujococodebase/   # 递归搜索所有包含 field 的代码行
 find . -name "*.yaml"              # 按文件名查找文件
-chmod +x start_7v7.sh              # 给新建的启动脚本加上可执行权限
+chmod +x build_binary.sh           # 给打包脚本添加可执行权限
 ```
 
 ### 查进程、杀残留与保存日志

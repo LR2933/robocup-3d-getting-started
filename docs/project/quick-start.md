@@ -113,6 +113,14 @@ rcssservermj
 
 > **正常预期画面**：终端 1 会显示监听 `127.0.0.1:60000`（球员连接）与 `127.0.0.1:60001`（监视画面），同时弹出 **MuJoCo** 球场窗口，顶部显示 `BeforeKickOff`。
 
+::: tip 电脑配置不高、画面卡顿或机器人抖动？
+如果觉得实时运行跟不上导致物理行为不稳定，可以在启动服务器时加上同步慢放参数：
+```bash
+rcssservermj --sync --no-realtime
+```
+这样服务器每帧都会等所有球员发回指令再推进，比赛会慢一点但动作完全准确。
+:::
+
 ## 4. 拉取并启动底层代码（终端 2）
 
 **保留终端 1 不要关！** 新开一个 **终端 2**，拉取底层代码：
@@ -125,6 +133,12 @@ git clone https://gitlab.com/bahiart/BahiaRT-MujOCo-base.git
 ![当前目录下出现 BahiaRT-MujOCo-base 文件夹即表示拉取成功](../assets/images/guide/base-code.webp)
 
 <p class="img-caption">当前目录下出现了 BahiaRT-MujOCo-base 就是拉取成功了</p>
+
+::: danger 必做修复：先删除 `pyproject.toml` 第 14 行的错误依赖！
+新版 `BahiaRT-MujOCo-base` 的 `pyproject.toml` **第 14 行**误写了 `"logging (>=0.4.9.6,<0.5.0.0)",`（`logging` 已是 Python 3 内置标准库，PyPI 上那个老版本会直接导致 **`uv sync` 报错**）。
+
+在执行 `uv sync` 前，先用 VS Code（或任意编辑器）打开 `~/BahiaRT-MujOCo-base/pyproject.toml`，**把第 14 行整行删掉并保存**，再往下继续！（确认删完后其余依赖行末尾逗号正常。）
+:::
 
 进入仓库目录，运行 `uv sync` 自动创建虚拟环境并安装全部依赖：
 
@@ -139,13 +153,13 @@ uv sync
 
 <p class="img-caption">uv sync 安装依赖</p>
 
-确认终端 1 的服务器仍在运行，在终端 2 启动球队：
+确认终端 1 的服务器仍在运行，在终端 2 启动球队（新版 `start.sh` 默认拉起 **7 名球员**，球场为 2026 7v7 `fifa7vs7`，并支持传参 `./start.sh [host] [port] [team_name]`）：
 
 ```bash
 uv run ./start.sh
 ```
 
-> **正常预期画面**：终端 1 连续打印 `New agent connection` 与 `Player ... joined the game`，同时 MuJoCo 窗口里的球场上出现多名机器人，说明你已经成功跑通整个环境！
+> **正常预期画面**：终端 1 连续打印 `New agent connection` 与 `Player ... joined the game`（共 7 名球员，默认队名 `MujocoCodebase`），同时 MuJoCo 窗口里的球场上出现 7 名机器人，说明你已经成功跑通整个环境！
 
 ![左侧终端运行服务器与球队代码，右侧弹出 MuJoCo 球场画面](../assets/images/guide/start.webp)
 

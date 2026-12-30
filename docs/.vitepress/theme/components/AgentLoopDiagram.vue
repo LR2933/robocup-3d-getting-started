@@ -16,7 +16,7 @@ const STEPS: LoopStep[] = [
   {
     num: '02',
     title: '更新世界模型',
-    file: 'world.py / field.py',
+    file: 'world/world.py',
     desc: '整理球场边界、球和球员位置'
   },
   {

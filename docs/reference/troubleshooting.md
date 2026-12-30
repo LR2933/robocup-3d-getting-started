@@ -122,18 +122,22 @@ pkill -f rcssservermj
 
 ```bash
 chmod +x start.sh
-# 如果是自己新建的 start_7v7.sh，同样需要：
-chmod +x start_7v7.sh
+# 编译打包脚本同理：
+chmod +x build_binary.sh
 ```
 
-### 17. 球员启动了，但终端一直提示连接服务器失败
+### 17. `uv sync` 报错无法拉取 `logging`（如 `logging==0.4.9.6`）
+新版 `BahiaRT-MujOCo-base` 的 `pyproject.toml` **第 14 行**误把 Python 3 内置标准库 `logging` 写成了第三方依赖（`"logging (>=0.4.9.6,<0.5.0.0)",`）。用 VS Code 或编辑器打开 `pyproject.toml`，**整行删除第 14 行并保存**，再重新运行 `uv sync` 即可。
+
+### 18. 球员启动了，但终端一直提示连接服务器失败
 1. 检查另一个终端里的 `rcssservermj` 是否已经成功启动并正在监听 `127.0.0.1:60000`。
 2. 不要在同一时间运行两个 `rcssservermj` 服务器实例（会抢占 `60000` 和 `60001` 端口）。
 3. 确认先启动服务器，等看到 `Starting Simulation loop.` 后再启动 `./start.sh`。
 
-### 18. 两个终端各自正常，但 MuJoCo 窗口黑屏或帧率极低
+### 19. 两个终端各自正常，但 MuJoCo 窗口黑屏或帧率极低
 - 确认你是在**原生双系统**中运行（WSL2 / 虚拟机图形渲染性能普遍偏低）。
 - 笔记本用户确认电源已插上（电池模式会限制独显性能），并确认已安装对应显卡驱动。
+- 若因电脑性能不足导致机器人动作抖动/物理不稳定，启动服务器时可改用同步模式：`rcssservermj --sync --no-realtime`。
 
 ---
 

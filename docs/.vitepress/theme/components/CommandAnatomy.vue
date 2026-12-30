@@ -83,7 +83,7 @@ const PRESETS: Record<'shell' | 'git', CommandExample[]> = {
           replaceable: '如果以后想收回执行权限，可以改成 -x。'
         },
         {
-          text: 'start_7v7.sh',
+          text: 'build_binary.sh',
           role: '操作目标',
           meaning: '你要授权的脚本文件名。如果不在当前目录，需要加上路径。',
           replaceable: '换成你自己新建的脚本名，例如 hello.sh 或 start.sh。'
@@ -147,7 +147,7 @@ const PRESETS: Record<'shell' | 'git', CommandExample[]> = {
           replaceable: '省略后会弹出文本编辑器让你写说明，新手容易懵，建议总带着 -m。'
         },
         {
-          text: '"新增 36x55 球场"',
+          text: '"新增守门员防守逻辑"',
           role: '操作目标',
           meaning: '写给未来自己和队友看的存档备注，说明这次改了什么。必须用英文引号包起来。',
           replaceable: '一定要按你的实际改动来写，比如 "fix: 调整 1 号守门员站位"。'

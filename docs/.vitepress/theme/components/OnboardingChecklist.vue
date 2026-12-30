@@ -135,39 +135,39 @@ const GROUPS: ChecklistGroup[] = [
   },
   {
     id: 'project',
-    title: '核心实战任务（底层代码改造 1.1–1.5）',
+    title: '核心实战任务（底层代码改造 1.1–1.6）',
     tasks: [
       {
         id: 'task-1-1',
-        label: '1.1 编写 start_7v7.sh 启动 7 名球员',
-        hint: '参考 start.sh 组织启动与退出逻辑'
+        label: '1.1 删除 pyproject.toml 第 14 行错误依赖并跑通 7v7',
+        hint: '删除错误的 logging 依赖，运行 uv sync 与 uv run ./start.sh'
       },
       {
         id: 'task-1-2',
-        label: '1.2 新增 36 × 55 球场类并完成参数透传',
-        hint: '涉及 field.py、run_player.py 与 world.py',
+        label: '1.2 区分我方与敌方开球双阵型（ACTIVE_BEAM / PASSIVE_BEAM）',
+        hint: '在 decision_maker.py 中为 FIFA7vs7Field 拆分两套开球站位',
         link: '/project/codebase-guide',
         linkText: '坐标探索器'
       },
       {
         id: 'task-1-3',
-        label: '1.3 设计 7v7 初始站位（1 号必须为守门员）',
-        hint: '在 decision_maker.py 中按号位分配初始坐标'
+        label: '1.3 编写 1 号守门员球门区域防守逻辑',
+        hint: '将 1 号从 carry_ball() 分离，随球横向封堵且不冲出禁区'
       },
       {
         id: 'task-1-4',
-        label: '1.4 编写守门员球门防守逻辑',
-        hint: '控制守门员在球门附近跟踪并保护球门'
+        label: '1.4 消除 7 人蜂群抢球，实现基础角色分工',
+        hint: '离球最近的主抢去控球，其余队友维持阵型接应与协防'
       },
       {
         id: 'task-1-5',
-        label: '1.5 完善不同比赛状态下的球员行为',
-        hint: '例如敌方开球时不越界抢球，减少犯规'
+        label: '1.5 完善比赛状态机（处理 OUR_KICK 与 THEIR_KICK）',
+        hint: '替换 else: self.carry_ball()，敌方定位球保持安全距离防犯规'
       },
       {
         id: 'proj-build-binary',
-        label: '使用 build_binary.sh 编译打包二进制球队并完成脱离源码自测',
-        hint: '用 uv run ./build_binary.sh 打包 .tar.gz，解压独立运行验证',
+        label: '1.6 编译打包二进制球队并与原始底版 7v7 对战验收',
+        hint: '用 uv run ./build_binary.sh 打包 .tar.gz，解压独立运行对战测试',
         link: '/project/build-binary',
         linkText: '编译指南'
       }

@@ -16,7 +16,7 @@ interface PlayerSpec {
 
 const PITCH_SPECS: Record<PitchKey, { label: string; length: number; width: number; goalWidth: number; penaltyLen: number; penaltyWid: number; centerRadius: number }> = {
   '55x36': {
-    label: '55 × 36 m（任务 1.2 目标球场）',
+    label: '55 × 36 m（2026 7v7 比赛球场 fifa7vs7）',
     length: 55,
     width: 36,
     goalWidth: 4.5,
@@ -39,7 +39,7 @@ const FORMATIONS: Record<FormationKey, { label: string; players: PlayerSpec[] }>
   '7v7': {
     label: '7v7 推荐参考站位',
     players: [
-      { unum: 1, role: '守门员', note: '任务 1.3 要求 1 号固定为守门员，开球时贴近己方球门线居中待命。', rx: -0.47, ry: 0, isGk: true },
+      { unum: 1, role: '守门员', note: '1 号固定为守门员，开球时贴近己方球门线居中待命（对应任务 1.2 / 1.3）。', rx: -0.47, ry: 0, isGk: true },
       { unum: 2, role: '左后卫', note: '守在己方左半区，负责拦截左路推进与协助守门员补位。', rx: -0.32, ry: 0.22 },
       { unum: 3, role: '右后卫', note: '守在己方右半区，与 2 号形成防线并负责后场出球。', rx: -0.32, ry: -0.22 },
       { unum: 4, role: '后腰', note: '居中衔接前后场，敌方开球时避免冲入中圈犯规。', rx: -0.22, ry: 0 },
@@ -169,7 +169,7 @@ function handleSvgClick(event: MouseEvent) {
           :aria-pressed="pitchKey === '55x36'"
           @click="pitchKey = '55x36'"
         >
-          55 × 36 m（任务 1.2）
+          55 × 36 m（2026 7v7）
         </button>
         <button
           type="button"
