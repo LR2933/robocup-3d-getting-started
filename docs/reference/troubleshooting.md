@@ -127,7 +127,7 @@ chmod +x build_binary.sh
 ```
 
 ### 17. `uv sync` 报错无法拉取 `logging`（如 `logging==0.4.9.6`）
-新版 `BahiaRT-MujOCo-base` 的 `pyproject.toml` **第 14 行**误把 Python 3 内置标准库 `logging` 写成了第三方依赖（`"logging (>=0.4.9.6,<0.5.0.0)",`）。用 VS Code 或编辑器打开 `pyproject.toml`，**整行删除第 14 行并保存**，再重新运行 `uv sync` 即可。
+`BahiaRT-MujOCo-base` 的 `pyproject.toml` **第 14 行**误把 Python 3 内置标准库 `logging` 写成了第三方依赖（`"logging (>=0.4.9.6,<0.5.0.0)",`）。用 VS Code 或编辑器打开 `pyproject.toml`，**整行删除第 14 行并保存**，再重新运行 `uv sync` 即可。
 
 ### 18. 球员启动了，但终端一直提示连接服务器失败
 1. 检查另一个终端里的 `rcssservermj` 是否已经成功启动并正在监听 `127.0.0.1:60000`。

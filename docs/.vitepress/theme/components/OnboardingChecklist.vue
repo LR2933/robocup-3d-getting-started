@@ -287,7 +287,7 @@ function groupDoneCount(group: ChecklistGroup): number {
     </div>
 
     <div class="checklist-footer">
-      <span class="storage-note">进度仅存储在本地浏览器（localStorage，已兼容旧版进度自动迁移），更换设备不会同步。</span>
+      <span class="storage-note">进度仅存储在本地浏览器（localStorage），更换设备不会同步。</span>
       <div class="reset-controls">
         <template v-if="confirmingReset">
           <span class="confirm-prompt">确定清空所有勾选？</span>

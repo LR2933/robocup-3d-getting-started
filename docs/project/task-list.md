@@ -1,11 +1,11 @@
 ---
 title: 3D 仿真实战任务清单
-description: 面向 2026 新版 BahiaRT-MujOCo-base 的 7v7 实战任务清单：含双轨进度追踪、修复依赖 Bug、开球双阵型、守门员防守、消除蜂群抢球、比赛状态机与二进制对战验收
+description: 面向 BahiaRT-MujOCo-base 的 7v7 实战任务清单：含双轨进度追踪、修复依赖 Bug、开球双阵型、守门员防守、消除蜂群抢球、比赛状态机与二进制对战验收
 stage: 双轨汇合 · 仿真实战
 platform: 仅 Ubuntu
 duration: 按个人节奏推进
 level: 实战练习
-goal: 基于 2026 新版底层代码独立完成 1.1–1.6 改造，打包并与原始底版踢一场 7v7 对抗赛验收
+goal: 基于 BahiaRT-MujOCo-base 独立完成 1.1–1.6 改造，打包并与原始底版踢一场 7v7 对抗赛验收
 prerequisites:
   - text: 跑起第一场机器人足球
     link: /project/quick-start
@@ -15,15 +15,15 @@ prerequisites:
 
 # 3D 仿真实战任务清单
 
-这是一套完全对照 **2026 新版 `BahiaRT-MujOCo-base`（7v7、`55 × 36 m` `fifa7vs7` 球场）** 重新设计的渐进式实战清单。**没有截止时间，也不需要上交**——你可以用下面的追踪器勾选进度（自动保存在本地浏览器），每个任务都附带 **涉及真实文件路径**、**前置知识点回查**、**本地自测方式** 和 **折叠思考提示**。
+这是一套围绕 **`BahiaRT-MujOCo-base`（7v7、`55 × 36 m` 球场）** 设计的渐进式实战清单。**没有截止时间，也不需要上交**——你可以用下面的追踪器勾选进度（自动保存在本地浏览器），每个任务都附带 **涉及文件**、**前置知识点回查**、**本地自测方式** 和 **折叠思考提示**。
 
-::: info 新版底版已经帮我们做好了什么？
-最新版 `BahiaRT-MujOCo-base` 已经内置了：
+::: info 底层框架已经提供了什么？
+`BahiaRT-MujOCo-base` 开箱已经具备：
 - 默认启动 7 名球员的 `start.sh`（支持传 `[host] [port] [team_name]`）；
 - `55 × 36 m` 比赛球场 `FIFA7vs7Field`（默认加载 `fifa7vs7`）；
 - 一套基础的 7 人 `BEAM_POSES` 坐标。
 
-所以我们不再重复“手写 `start_7v7.sh` 和建球场”，而是直接从 **修复真实依赖 Bug → 解决底版真正缺失的战术与状态机问题 → 打包对战验收** 开始！
+接下来的 6 个任务将带你从 **修复依赖配置 → 补齐战术分工、守门员与比赛状态逻辑 → 打包对战验收** 一步步改造出自己的球队。
 :::
 
 <OnboardingChecklist />
@@ -86,7 +86,7 @@ prerequisites:
 - **对应前置知识**：[Python（二）判断、循环与列表字典](../learn/python-2-control.md)（条件判断与范围限制）
 - **涉及文件**：`mujococodebase/decision_maker.py`、`mujococodebase/world/field.py`
 - **练习目标**：
-  - 新版底版中 1 号球员在比赛开始后和其他 6 人一样调用 `self.carry_ball()`，会直接冲出球门。请为 `self.agent.world.number == 1` 编写独立的 `goalkeeper_behavior()`：
+  - 默认代码中 1 号球员在比赛开始后和其他 6 人一样调用 `self.carry_ball()`，会直接冲出球门。请为 `self.agent.world.number == 1` 编写独立的 `goalkeeper_behavior()`：
     1. 用 `self.agent.world.field.get_our_goal_position()` 获取己方球门中心坐标，结合 `self.agent.world.ball_pos` 判断球的位置；
     2. 球在**敌方半场**时，守门员稳稳待在己方球门附近待命，绝不冲出禁区；
     3. 球进入**己方半场 / 禁区前方**时，守门员在球门前的安全范围内随球的 `y` 坐标横向移动封堵射门角度，并尽量面向足球。
@@ -106,7 +106,7 @@ prerequisites:
 - **对应前置知识**：[Python（二）判断、循环与列表字典](../learn/python-2-control.md) & [Python（三）函数、类与面向对象](../learn/python-3-functions-oop.md)
 - **涉及文件**：`mujococodebase/decision_maker.py`、`mujococodebase/world/world.py`
 - **练习目标**：
-  - 新版底版在 `PLAY_ON` 状态下让全部球员无差别执行 `self.carry_ball()`，结果 7 个人一起围着球撞成一团。
+  - 默认代码在 `PLAY_ON` 状态下让全部球员无差别执行 `self.carry_ball()`，结果 7 个人一起围着球撞成一团。
   - 请为 2–7 号非守门员实现基础角色分工（结合自身坐标 `world.global_position`、球位置 `world.ball_pos` 以及队友列表 `world.our_team_players`）：
     1. **离球最近的 1 名主抢球员**去执行 `carry_ball()` 控球推进；
     2. **其余队友**回到各自阵型责任区，或随球位置做适度前插接应 / 回撤协防，拉开球场宽度与纵深。
@@ -152,7 +152,7 @@ prerequisites:
 - **参考存档说明**：`chore: 验证二进制打包并完成与原始底版的 7v7 对战验收`
 
 ::: details 展开查看思考提示
-1. 新版 `run_player.py` 默认球场已经是 `fifa7vs7`，所以 `build_binary.sh` 生成的 `start.sh` 无需额外加 `-f` 就能直接跑 2026 7v7 球场。
+1. `run_player.py` 默认球场就是 `fifa7vs7`，所以 `build_binary.sh` 生成的 `start.sh` 无需额外加 `-f` 就能直接跑 2026 7v7 球场。
 2. 如果你之后新增了自己的 `.yaml` 关键帧或 `.onnx` 模型，记得同步在 `build_binary.sh` 里补上对应的 `--add-data` 参数。
 :::
 
@@ -170,7 +170,7 @@ prerequisites:
 
 完成 1.1–1.6 后，可以挑自己最感兴趣的一两个方向深入打磨。最好的自测方式依然是 **以赛代练**：不断用 [编译与打包二进制球队](./build-binary.md) 打包新版本，与旧版本或往届其他高校队伍的二进制代码同场对打。
 
-| 方向 | 研究切入点 | 新版代码位置 / 工具参考 | 推荐自测方式 |
+| 方向 | 研究切入点 | 涉及文件 / 工具参考 | 推荐自测方式 |
 | --- | --- | --- | --- |
 | **找球与视野记忆** | 利用 `world.is_ball_pos_updated` 与 `world.server_time`，丢球超过阈值后转头（`he1`/`he2`）或原地旋转主动搜寻 | `mujococodebase/world/world.py` / `decision_maker.py` | 把球放到球员背后或视野外，观察能否稳定重新发现球 |
 | **自定义关键帧技能（踢球 / 扑救）** | 参考 `get_up` 继承 `KeyframeSkill` 编写新 `.yaml` 与 `.py`，并注册到技能管理器（记得补 `--add-data`） | `mujococodebase/skills/keyframe/`、`skills_manager.py`、`build_binary.sh` | 多次测试踢球距离/方向偏差，或扑救成功率与起身耗时 |

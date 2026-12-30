@@ -1,11 +1,11 @@
 ---
 title: 底层代码架构与读码指南
-description: 理解 2026 新版 BahiaRT-MujOCo-base 的真实目录结构、VS Code 读码技巧、感知决策闭环与球场坐标系（含交互式 7v7 球场坐标探索器）
+description: 理解 BahiaRT-MujOCo-base 的目录结构、VS Code 读码技巧、感知决策闭环与球场坐标系（含交互式 7v7 球场坐标探索器）
 stage: 双轨汇合 · 仿真实战
 platform: 仅 Ubuntu
 duration: 20 分钟
 level: 入门必读
-goal: 能用 VS Code 顺藤摸瓜读懂新版底层代码骨架，并掌握 fifa7vs7 球场 (x, y) 坐标系约定
+goal: 能用 VS Code 顺藤摸瓜读懂底层代码骨架，并掌握 fifa7vs7 球场 (x, y) 坐标系约定
 prerequisites:
   - text: 热身：5 分钟完成第一次改代码
     link: /project/first-code-change
@@ -13,7 +13,7 @@ prerequisites:
 
 # 底层代码架构与读码指南
 
-跑通仿真、热身改过一次代码后，下一步不是盲目复制粘贴，而是先看清 **2026 新版 `BahiaRT-MujOCo-base`** 的骨架。本页帮你梳理真实的核心文件位置、VS Code 读码技巧，以及做开球站位和守门员任务必备的坐标系概念。
+跑通仿真、热身改过一次代码后，下一步不是盲目复制粘贴，而是先看清 `BahiaRT-MujOCo-base` 的骨架。本页帮你梳理核心文件位置、VS Code 读码技巧，以及做开球站位和守门员任务必备的坐标系概念。
 
 ## 一次仿真周期里发生了什么？
 
@@ -29,9 +29,9 @@ prerequisites:
 2. **善用全局搜索（<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>）**：想知道某个变量或状态（例如 `BEAM_POSES`、`PLAY_ON`、`our_team_players`）在哪些文件里用过，直接搜关键词，所有出现位置一次列齐。
 3. **按住 <kbd>Ctrl</kbd> 点击函数名或类名**：VS Code 会直接跳到它“定义的地方”，读完按 <kbd>Alt</kbd> + <kbd>←</kbd> 就能跳回刚才那一行（也可以结合 DeepSeek Harness、Google Antigravity 或 ChatGPT App 帮你逐行解释陌生代码）。
 
-## 核心目录与文件导览（2026 新版）
+## 核心目录与文件导览
 
-以下是后续实战任务中最常接触到的真实目录与文件：
+以下是后续实战任务中最常接触到的目录与文件：
 
 | 路径 | 通俗职责说明 | 对应任务 |
 | --- | --- | --- |

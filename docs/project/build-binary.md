@@ -178,7 +178,7 @@ ls -la
 2. **源码能跑，但打包后运行报 `FileNotFoundError`**
    你在代码里新增了新的 `.yaml`、`.onnx` 或其他资源文件，但没在 `build_binary.sh` 的 `pyinstaller` 命令里补上对应的 `--add-data` 参数，或者代码里写死了你本机的绝对路径。
 3. **切换球场参数别忘了改 `-f`**
-   新版 `run_player.py` 已默认加载 **`fifa7vs7`**（`55 × 36 m`），所以 `build_binary.sh` 自动生成的 `start.sh` 无需额外传 `-f` 就能直接打 2026 7v7 比赛（`start3v3.sh` 则显式传了 `-f hl_adult`）。只有当你打算切换成 `fifa`、`hl_adult` 或自定义新球场时，才需要同步修改 `build_binary.sh` 里生成 `start.sh` 的那一行（对战验收流程见 [任务 1.6](./task-list.md#_1-6-编译打包二进制球队并与原始底版-7v7-对战验收)）。
+   `run_player.py` 默认加载 **`fifa7vs7`**（`55 × 36 m`），所以 `build_binary.sh` 自动生成的 `start.sh` 无需额外传 `-f` 就能直接打 2026 7v7 比赛（`start3v3.sh` 则显式传了 `-f hl_adult`）。只有当你打算切换成 `fifa`、`hl_adult` 或自定义新球场时，才需要同步修改 `build_binary.sh` 里生成 `start.sh` 的那一行（对战验收流程见 [任务 1.6](./task-list.md#_1-6-编译打包二进制球队并与原始底版-7v7-对战验收)）。
 4. **队名里带了中文或空格**
    队名参数请统一使用**纯英文、数字或下划线**（如 `AUST`、`AUST_V2`），避免 Shell 脚本拆分参数或生成的文件名出错。
 

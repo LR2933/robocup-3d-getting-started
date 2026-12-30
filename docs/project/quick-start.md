@@ -59,9 +59,7 @@ sudo apt upgrade -y
 
 ### 2.2 为什么实验室统一推荐 `uv`？
 
-以前用 Python，新手得分别学 `venv`（建沙盒）、`pip`（装依赖）、`pyenv`（管 Python 版本）、`pipx`（装命令行工具）四套工具。
-
-现在我们统一只用 **`uv`** —— 它由 Rust 编写，安装依赖比传统 `pip` **快 10–100 倍**，而且**一个工具全包办**：
+实验室统一使用 **`uv`** 管理 Python 环境与工具——它由 Rust 编写，安装依赖极快，**一个工具就能包办项目依赖、脚本运行、命令行工具安装与 Python 版本管理**：
 
 | `uv` 核心命令 | 它干什么用？ | 本项目哪里会用到？ |
 | --- | --- | --- |
@@ -135,7 +133,7 @@ git clone https://gitlab.com/bahiart/BahiaRT-MujOCo-base.git
 <p class="img-caption">当前目录下出现了 BahiaRT-MujOCo-base 就是拉取成功了</p>
 
 ::: danger 必做修复：先删除 `pyproject.toml` 第 14 行的错误依赖！
-新版 `BahiaRT-MujOCo-base` 的 `pyproject.toml` **第 14 行**误写了 `"logging (>=0.4.9.6,<0.5.0.0)",`（`logging` 已是 Python 3 内置标准库，PyPI 上那个老版本会直接导致 **`uv sync` 报错**）。
+`BahiaRT-MujOCo-base` 的 `pyproject.toml` **第 14 行**误写了 `"logging (>=0.4.9.6,<0.5.0.0)",`（`logging` 已是 Python 3 内置标准库，这项错误的第三方依赖会直接导致 **`uv sync` 报错**）。
 
 在执行 `uv sync` 前，先用 VS Code（或任意编辑器）打开 `~/BahiaRT-MujOCo-base/pyproject.toml`，**把第 14 行整行删掉并保存**，再往下继续！（确认删完后其余依赖行末尾逗号正常。）
 :::
@@ -153,7 +151,7 @@ uv sync
 
 <p class="img-caption">uv sync 安装依赖</p>
 
-确认终端 1 的服务器仍在运行，在终端 2 启动球队（新版 `start.sh` 默认拉起 **7 名球员**，球场为 2026 7v7 `fifa7vs7`，并支持传参 `./start.sh [host] [port] [team_name]`）：
+确认终端 1 的服务器仍在运行，在终端 2 启动球队（`start.sh` 默认拉起 **7 名球员**，球场为 2026 7v7 `fifa7vs7`，并支持传参 `./start.sh [host] [port] [team_name]`）：
 
 ```bash
 uv run ./start.sh
