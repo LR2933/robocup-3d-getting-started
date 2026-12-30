@@ -31,7 +31,7 @@ prerequisites:
 ## 动手前的 3 条小叮嘱
 
 ::: tip 自学建议
-- **尽量自己动手写代码**：可以让 DeepSeek / Antigravity / ChatGPT 解释报错或讲解概念，不要让它们直接把你的整段任务替你改完。
+- **尽量自己动手写代码**：可以让 DeepSeek / Gemini / ChatGPT 解释报错或讲解概念，不要让它们直接把你的整段任务替你改完。
 - **每次只改一小步，用 Git 勤存档**：写清楚 **改了什么、为什么改**，实验跑崩时用 `git restore` 随时能回退。
 - **卡住就翻工具箱**：查词去 [零基础术语白话词典](../reference/glossary.md)，看报错去 [常见问题与排错手册](../reference/troubleshooting.md)。
 :::

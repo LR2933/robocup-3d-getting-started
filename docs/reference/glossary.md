@@ -15,5 +15,5 @@ goal: 遇到任何陌生名词时，10 秒查出大白话解释和生活类比
 <GlossaryExplorer />
 
 ::: tip 词典里没找到你碰到的陌生词？
-直接把它复制给 **DeepSeek** 或 **Google Antigravity**，加上一句：“*请给完全没有计算机基础的大一新生解释这个词，并举一个生活里的例子。*” 详见 [如何正确用 AI 学习与提问](../start/ai-and-asking.md)。
+直接把它复制给 **ChatGPT** 或 **Gemini**，加上一句：“*请给完全没有计算机基础的大一新生解释这个词，并举一个生活里的例子。*” 详见 [如何正确用 AI 学习与提问](../start/ai-and-asking.md)。
 :::
