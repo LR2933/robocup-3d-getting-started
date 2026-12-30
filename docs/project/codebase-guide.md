@@ -37,7 +37,7 @@ prerequisites:
 | --- | --- | --- |
 | `start.sh` / `start3v3.sh` | 一键启动多名球员的脚本，参考它写 `start_7v7.sh` | 任务 1.1 |
 | `kill.sh` | 一键关闭所有正在跑的球员进程 | 日常调试 |
-| `build_binary.sh` | 把球队打包成比赛用程序（入门阶段暂时不用管） | 赛前阶段 |
+| `build_binary.sh` | 把球队打包成比赛用二进制 `.tar.gz` 包（含 `PyInstaller`） | [编译与打包二进制球队](./build-binary.md) |
 | `pyproject.toml` / `uv.lock` | `uv` 依赖清单与版本锁文件 | 环境管理 |
 | `run_player.py` | 单个球员进程的“大门”，接收启动脚本传来的参数 | 任务 1.2 |
 | `mujococodebase/server.py` | 负责和 `rcssservermj` 收发网络消息 | 排错/通信 |

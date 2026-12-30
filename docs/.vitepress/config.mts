@@ -92,7 +92,8 @@ export default defineConfig({
           { text: '跑起第一场机器人足球', link: '/project/quick-start' },
           { text: '热身：5 分钟完成第一次改代码', link: '/project/first-code-change' },
           { text: '底层代码架构与读码指南', link: '/project/codebase-guide' },
-          { text: '3D 仿真实战任务清单', link: '/project/task-list' }
+          { text: '3D 仿真实战任务清单', link: '/project/task-list' },
+          { text: '编译与打包二进制球队', link: '/project/build-binary' }
         ]
       },
       {

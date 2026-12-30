@@ -8,7 +8,7 @@
 > [!NOTE]
 > **编写说明**：本教程在编写过程中大量使用了 AI 辅助生成，可能存在疏漏或随软件版本更新产生的差异。有不确定的内容欢迎在实验室群里提问、私信学长确认，也欢迎提交 PR 一起勘误完善。
 
-## 内容结构（5 大板块 · 21 篇文档）
+## 内容结构（5 大板块 · 23 篇文档）
 
 ```text
 docs/
@@ -34,7 +34,8 @@ docs/
 │   ├── quick-start.md            # 跑起第一场机器人足球
 │   ├── first-code-change.md      # 热身：5 分钟完成第一次改代码
 │   ├── codebase-guide.md         # 底层代码架构与读码指南（含交互式球场坐标图）
-│   └── task-list.md              # 3D 仿真实战任务清单（含双轨进度追踪）
+│   ├── task-list.md              # 3D 仿真实战任务清单（含双轨进度追踪）
+│   └── build-binary.md           # 编译与打包二进制球队（PyInstaller / build_binary.sh）
 ├── reference/                    # 工具与进阶
 │   ├── glossary.md               # 零基础术语白话词典（实时搜索 + 分类筛选）
 │   ├── troubleshooting.md        # 常见问题与排错手册

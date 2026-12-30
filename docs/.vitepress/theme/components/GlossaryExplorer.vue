@@ -394,6 +394,17 @@ const TERMS: GlossaryTerm[] = [
     analogy: '就像翻页小动画的每一张关键姿态草图，机器人按顺序播放就能站起来。',
     link: '/project/codebase-guide',
     linkText: '底层代码架构与读码指南'
+  },
+  {
+    id: 'binary-pyinstaller',
+    term: '编译与二进制包（PyInstaller）',
+    english: 'Binary Executable / PyInstaller',
+    category: 'ai_sim',
+    aliases: 'build_binary.sh tar.gz 打包 可执行文件 --onefile',
+    plain: '把 Python 代码、解释器、依赖库以及关键帧/模型资源一起封装成独立可执行文件，让比赛裁判机无需安装 Python 环境即可直接运行球队。',
+    analogy: '就像把菜谱、厨师和全套食材装进一个自带餐具的便携礼盒，走到哪台电脑打开就能直接开火。',
+    link: '/project/build-binary',
+    linkText: '编译与打包二进制球队'
   }
 ]
 

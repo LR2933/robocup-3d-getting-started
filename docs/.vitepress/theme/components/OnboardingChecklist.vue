@@ -163,6 +163,13 @@ const GROUPS: ChecklistGroup[] = [
         id: 'task-1-5',
         label: '1.5 完善不同比赛状态下的球员行为',
         hint: '例如敌方开球时不越界抢球，减少犯规'
+      },
+      {
+        id: 'proj-build-binary',
+        label: '使用 build_binary.sh 编译打包二进制球队并完成脱离源码自测',
+        hint: '用 uv run ./build_binary.sh 打包 .tar.gz，解压独立运行验证',
+        link: '/project/build-binary',
+        linkText: '编译指南'
       }
     ]
   },

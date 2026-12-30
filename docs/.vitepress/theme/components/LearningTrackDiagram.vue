@@ -77,7 +77,7 @@ const REF_LINKS = [
         <span class="td-time">仅 Ubuntu · 循序渐进</span>
       </div>
       <strong class="td-title">跑起机器人足球，亲手改出你的第一支球队</strong>
-      <p class="td-desc">跑起第一场机器人足球 → 热身：5 分钟完成第一次改代码 → 底层代码架构与读码指南 → 3D 仿真实战任务清单（1.1–1.5）</p>
+      <p class="td-desc">跑起第一场机器人足球 → 热身：5 分钟完成第一次改代码 → 底层代码架构与读码指南 → 3D 仿真实战任务清单（1.1–1.5） → 编译与打包二进制球队</p>
     </a>
 
     <!-- 底部常驻工具strip -->
