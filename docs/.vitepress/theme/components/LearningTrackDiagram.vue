@@ -50,11 +50,11 @@ const REF_LINKS = [
           <span class="td-badge td-badge-amber">轨道 B · Ubuntu 环境搭建</span>
           <span class="td-platform">适配自学或线下装机</span>
         </div>
-        <strong class="td-title">准备好原生性能的仿真系统</strong>
+        <strong class="td-title">先用 WSL2 体验，再按需装双系统</strong>
         <ul class="td-steps">
           <li>Linux 环境选型与装前检查</li>
-          <li>Ubuntu 双系统保姆级图文安装</li>
-          <li>装完 Ubuntu 后的第一小时</li>
+          <li>在 Windows 11 上安装与使用 WSL2（推荐先体验）</li>
+          <li>Ubuntu 双系统安装与装后第一小时（进阶原生性能）</li>
           <li>Bonus（选学）：Neovim 与实用终端工具</li>
         </ul>
         <span class="td-meta">约 2–4 小时 · 可等线下集中装机时完成</span>

@@ -36,9 +36,9 @@ const PATHFINDERS = [
     link: '/environment/ubuntu-post-install'
   },
   {
-    audience: '有基础，准备装双系统',
-    summary: '跳过基础科普，直接看环境选型与 Ubuntu 24.04 图文安装教程。',
-    actionText: '去装双系统',
+    audience: '准备搭建 Linux 环境',
+    summary: '先看环境选型并用 Windows 11 WSL2 无痛体验 Ubuntu，后续再按需装双系统。',
+    actionText: '开始搭建环境',
     link: '/environment/linux-overview'
   },
   {
@@ -171,7 +171,7 @@ const activePlayer = computed(
     <section class="curriculum-section" aria-labelledby="curriculum-title">
       <div class="section-head">
         <h2 id="curriculum-title" class="section-title">双轨解耦学习路线</h2>
-        <p class="section-desc">不用被“先装双系统”卡住：编程入门与 Ubuntu 装机拆成两条独立轨道，自由决定先后顺序。</p>
+        <p class="section-desc">不用一上来就折腾硬盘分区：编程入门与 Linux 环境拆成两条独立轨道，先用 WSL2 体验，再按需装双系统。</p>
       </div>
       <LearningTrackDiagram />
     </section>

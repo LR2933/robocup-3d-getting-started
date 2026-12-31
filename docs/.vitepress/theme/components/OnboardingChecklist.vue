@@ -84,9 +84,16 @@ const GROUPS: ChecklistGroup[] = [
     title: '轨道 B · Ubuntu 环境搭建',
     tasks: [
       {
+        id: 'env-wsl2',
+        label: '在 Windows 11 安装并体验 WSL2（推荐第一步）',
+        hint: '免分区体验 Ubuntu 24.04 终端、Git 与 VS Code 远程开发',
+        link: '/environment/wsl2-guide',
+        linkText: 'WSL2 教程'
+      },
+      {
         id: 'prep-linux',
-        label: '搭建 Linux 系统环境（推荐双系统）',
-        hint: '可跟随教程自学，也可等实验室线下集中装机',
+        label: '按需安装 Ubuntu 双系统（进阶原生性能）',
+        hint: '熟悉 Linux 且准备长期跑 3D 仿真或训练时安装，也可等线下装机',
         link: '/environment/ubuntu-dual-boot',
         linkText: '双系统教程'
       },

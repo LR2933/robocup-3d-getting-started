@@ -81,5 +81,5 @@ AI 解释不通（比如双系统装机报错、校园网连不上、仿真画�
 ::: tip 下一步
 恭喜你完成了「起步导读」的全部内容！
 - **如果你是零基础（电脑里只有 Windows）**：请进入 **轨道 A** 第一课 [安装与使用 VS Code](../learn/vscode-setup.md)，马上开始写代码。
-- **如果你要准备装 Ubuntu 双系统**：请前往 **轨道 B** 第一课 [Linux 环境选型与装前准备](../environment/linux-overview.md)。
+- **如果你要准备搭建 Linux 环境（先体验 WSL2 或装双系统）**：请前往 **轨道 B** 第一课 [Linux 环境选型与装前准备](../environment/linux-overview.md)。
 :::

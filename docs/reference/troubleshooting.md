@@ -59,6 +59,8 @@ sudo timedatectl set-local-rtc 1 --adjust-system-clock
 ### 10. Ubuntu 安装界面黑屏或卡死
 双显卡笔记本常见原因。重启进 BIOS 将显卡模式临时改成 **混合模式**，再重新选择 **Try or Install Ubuntu**；装完进桌面后去“软件和更新 → 附加驱动”安装专有驱动。
 
+> 如果你是在 Windows 11 上使用 **WSL2** 遇到安装报错（如 `0x80370102`）、代理未镜像、忘记 `sudo` 密码或跨盘读写卡顿，请直接查阅 [在 Windows 11 上安装与使用 WSL2](../environment/wsl2-guide.md)。
+
 ---
 
 ## 二、网络与 Git
