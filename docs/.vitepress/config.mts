@@ -4,7 +4,7 @@ import taskLists from 'markdown-it-task-lists'
 export default defineConfig({
   lang: 'zh-CN',
   title: 'RoboCup 3D 仿真入门指南',
-  description: '面向零基础同学的安徽理工大学 RoboCup 实验室 3D 仿真入门指南：双轨解耦、VS Code、Python、AI Agent、Ubuntu 双系统与实战任务',
+  description: '面向零基础同学的安徽理工大学 RoboCup 实验室 3D 仿真入门指南：双轨解耦、VS Code、Python、AI Agent、WSL2 与 Ubuntu 双系统、实战任务',
   base: '/robocup-3d-getting-started/',
   cleanUrls: true,
   lastUpdated: true,
@@ -20,7 +20,7 @@ export default defineConfig({
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:locale', content: 'zh_CN' }],
     ['meta', { property: 'og:title', content: 'RoboCup 3D 仿真入门指南' }],
-    ['meta', { property: 'og:description', content: '面向零基础同学的安徽理工大学 RoboCup 实验室 3D 仿真入门指南：双轨解耦、VS Code、Python、AI Agent、Ubuntu 双系统与实战任务' }]
+    ['meta', { property: 'og:description', content: '面向零基础同学的安徽理工大学 RoboCup 实验室 3D 仿真入门指南：双轨解耦、VS Code、Python、AI Agent、WSL2 与 Ubuntu 双系统、实战任务' }]
   ],
 
   markdown: {
@@ -80,6 +80,7 @@ export default defineConfig({
         text: '轨道 B · Ubuntu 环境搭建',
         items: [
           { text: 'Linux 环境选型与装前准备', link: '/environment/linux-overview' },
+          { text: '在 Windows 11 上安装与使用 WSL2', link: '/environment/wsl2-guide' },
           { text: 'Ubuntu 双系统安装教程', link: '/environment/ubuntu-dual-boot' },
           { text: '装完 Ubuntu 后的第一小时', link: '/environment/ubuntu-post-install' },
           { text: 'Bonus：认识 Neovim', link: '/environment/bonus-neovim' },

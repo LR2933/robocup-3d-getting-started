@@ -60,6 +60,17 @@ const TERMS: GlossaryTerm[] = [
     linkText: 'Ubuntu 双系统安装'
   },
   {
+    id: 'wsl2',
+    term: 'WSL2',
+    english: 'Windows Subsystem for Linux 2',
+    category: 'system',
+    aliases: 'Windows 子系统 Ubuntu 虚拟化',
+    plain: 'Windows 官方提供的内置 Linux 子系统，不用给硬盘分区或重启，就能在 Windows 里直接运行完整的 Ubuntu 终端和命令行工具。',
+    analogy: '就像在 Windows 这套大房子里无缝嵌进了一间迷你 Linux 工作室，随开随用，但跑重型 3D 渲染还是不如独立双系统。',
+    link: '/environment/wsl2-guide',
+    linkText: 'Windows 11 WSL2 教程'
+  },
+  {
     id: 'bios-uefi',
     term: 'BIOS / UEFI',
     english: 'Firmware Settings',

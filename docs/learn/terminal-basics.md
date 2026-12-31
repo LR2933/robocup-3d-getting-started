@@ -17,7 +17,8 @@ prerequisites:
 
 ::: info Windows 用户怎么练这一课？
 - 如果你还没装 Ubuntu，可以先读懂本页概念并在 **VS Code 内置终端**（按 <kbd>Ctrl</kbd> + <kbd>&#96;</kbd>）里体验 `pwd`、`ls`、`cd`、`mkdir`（Windows PowerShell 同样支持这几个常用命令）。
-- 等完成 **轨道 B** 进入 Ubuntu 后，再把本页的 5 分钟安全练习完整敲一遍！
+- **Windows 11 同学**也可以先照着 [在 Windows 11 上安装与使用 WSL2](../environment/wsl2-guide.md) 免分区装好 Ubuntu 24.04 子系统，直接在 Windows 里体验原汁原味的 Linux 终端。
+- 等完成 **轨道 B** 进入 Ubuntu（或 WSL2）后，再把本页的 5 分钟安全练习完整敲一遍！
 :::
 
 ## 一、先破除 2 个新手最容易懵的现象
